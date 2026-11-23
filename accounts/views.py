@@ -1,13 +1,16 @@
 from django.contrib import messages
-from django.contrib.auth import get_user_model
+from django.contrib.auth import get_user_model, logout
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.shortcuts import redirect, render
 from django.utils import timezone
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_http_methods, require_POST
+from django.db.models.deletion import ProtectedError
+
+from auctions.models import Bid
 
 from .forms import ProfileForm
-from .models import Pseudonym
+from .models import Pseudonym, AccountDeletionRequest
 
 # Get our custom User model
 User = get_user_model()
@@ -227,3 +230,87 @@ def account_profile(request):
             "pseudonym": pseudonym,
         },
     )
+
+# Handle account deletion requests
+@login_required
+@require_POST
+def delete_account(request):
+
+    # Prevent deleting staff accounts
+    if request.user.is_staff or request.user.is_superuser:
+        messages.error(request, "Nie można usunąć konta administratora.")
+        return redirect("account_profile")
+
+    # Require explicit confirmation
+    if request.POST.get("confirm_delete") != "yes":
+        messages.error(request, "Potwierdź usunięcie konta.")
+        return redirect("account_profile")
+
+    """ # Require password verification before deletion
+    # will be useful when we implement Google registration
+    # as user may log in using google password
+    # and not have a password set in our database
+    if not request.user.has_usable_password():
+        messages.error(
+            request,
+            "To konto wymaga dodatkowego potwierdzenia tożsamości.",
+        )
+        return redirect("account_profile") """
+
+    password = request.POST.get("password", "")
+
+    if not request.user.check_password(password):
+        messages.error(request, "Nieprawidłowe hasło.")
+        return redirect("account_profile")
+
+    with transaction.atomic():
+        # Lock the account during deletion
+        user = User.objects.select_for_update().get(
+            pk=request.user.pk
+        )
+
+        # Check whether the account has any auction bids
+        has_bids = Bid.objects.filter(user=user).exists()
+
+        if has_bids:
+            # Register a request for administrator review
+            AccountDeletionRequest.objects.get_or_create(
+                user=user,
+                status=AccountDeletionRequest.Status.PENDING,
+            )
+
+            # Stop further use of the account
+            user.is_active = False
+            user.save(update_fields=["is_active"])
+
+            result = "pending"
+
+        else:
+            # Delete account without auction bids
+            try:
+                user.delete()
+            except ProtectedError:
+                # Other protected relations need administrator review
+                AccountDeletionRequest.objects.get_or_create(
+                    user=user,
+                    status=AccountDeletionRequest.Status.PENDING,
+                )
+                user.is_active = False
+                user.save(update_fields=["is_active"])
+                result = "pending"
+            else:
+                result = "deleted"
+
+    # End the user's current session by logging out
+    logout(request)
+
+    if result == "pending":
+        messages.info(
+            request,
+            "Konto zostało zablokowane. "
+            "Żądanie usunięcia danych przekazano administratorowi.",
+        )
+    else:
+        messages.success(request, "Konto zostało usunięte.")
+
+    return redirect("home")
