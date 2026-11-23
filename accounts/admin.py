@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
-from .models import Pseudonym, User
+from .models import Pseudonym, User, AccountDeletionRequest
 
 
 # Register the custom User model in Django Admin
@@ -85,3 +85,24 @@ class PseudonymAdmin(admin.ModelAdmin):
             return False
 
         return super().has_delete_permission(request, obj)
+
+
+@admin.register(AccountDeletionRequest)
+class AccountDeletionRequestAdmin(admin.ModelAdmin):
+    list_display = {
+        "id",
+        "user",
+        "requested_at",
+        "status",
+    }
+
+    list_filter = ("status")
+    search_fields = ("user_email")
+    readonly_fields = ("user", "requested_at")
+
+    # Prevent removing the deletion requests by accident
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def has_add_permission(self, request):
+        return False
