@@ -223,4 +223,33 @@
         align-items: flex-start;
         flex-direction: column;
     }
+    
+    .delete-account {
+        margin-top: 32px;
+    }
+
+    .delete-confirm {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 20px 0;
+        font-size: 14px;
+    }
+
+    .delete-confirm input {
+        width: auto;
+    }
+
+    .profile-delete {
+        background: #a52a36;
+        color: white;
+        border: none;
+        padding: 13px 24px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .profile-delete:hover {
+        background: #84212b;
+    }
 }

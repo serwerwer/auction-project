@@ -82,6 +82,8 @@ class Pseudonym(models.Model):
     def __str__(self):
         return self.name
 
+# Class handling the deletion requests for accounts
+# with bid history
 class AccountDeletionRequest(models.Model):
     class Status(models.TextChoices):
         PENDING = "pending", "Oczekuje"

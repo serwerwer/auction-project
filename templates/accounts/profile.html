@@ -151,6 +151,54 @@
             </a>
         </section>
 
+        <section class="profile-card delete-account">
+            <div class="profile-section-header">
+                <div>
+                    <h2>Usunięcie konta</h2>
+                    <p>
+                        Możesz zgłosić chęć usunięcia swojego konta.
+                        Jeśli brałeś udział w licytacji,
+                        zgłoszenie zostanie przekazane administratorowi.
+                    </p>
+                </div>
+            </div>
+
+            <form method="post" action="{% url 'delete_account' %}">
+                {% csrf_token %}
+
+                <div class="profile-fields">
+                    <div class="profile-field">
+                        <label for="delete-password">
+                            Potwierdź hasło
+                        </label>
+
+                        <input
+                            type="password"
+                            id="delete-password"
+                            name="password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <label class="delete-confirm">
+                    <input
+                        type="checkbox"
+                        name="confirm_delete"
+                        value="yes"
+                        required
+                    >
+                    Potwierdzam chęć usunięcia konta.
+                </label>
+
+                <button type="submit" class="profile-delete">
+                    Usuń konto
+                </button>
+            </form>
+        </section>
+        
+
         <div class="profile-bottom">
             <a href="{% url 'account_change_password' %}">
                 Zmień hasło
