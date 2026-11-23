@@ -81,3 +81,31 @@ class Pseudonym(models.Model):
     # Display the pseudonym instead of the deafault ID
     def __str__(self):
         return self.name
+
+class AccountDeletionRequest(models.Model):
+    class Status(models.TextChoices):
+        PENDING = "pending", "Oczekuje"
+        COMPLETED = "completed", "Zrealizowano"
+        REJECTED = "rejected", "Odmówiono"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="deletion_request",
+    )
+
+    requested_at = models.DateTimeField(auto_now_add=True)
+
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        default=Status.PENDING,
+    )
+
+    class Meta:
+        verbose_name = "Żądanie usunięcia konta"
+
+    def __str__(self):
+        return f"Żądanie #{self.pk} - {self.get_status_display()}"
