@@ -67,9 +67,9 @@ class CustomUserAdmin(UserAdmin):
 
 @admin.register(Pseudonym)
 class PseudonymAdmin(admin.ModelAdmin):
-    list_display = ("name", "assigned_to", "accepted_at")
+    list_display = ("name", "assigned_to", "accepted_at",)
     search_fields = ("name",)
-    readonly_fields = ("assigned_to", "accepted_at")
+    readonly_fields = ("assigned_to", "accepted_at",)
     actions = None
 
     def get_readonly_fields(self, request, obj=None):
@@ -89,16 +89,16 @@ class PseudonymAdmin(admin.ModelAdmin):
 
 @admin.register(AccountDeletionRequest)
 class AccountDeletionRequestAdmin(admin.ModelAdmin):
-    list_display = {
+    list_display = (
         "id",
         "user",
         "requested_at",
         "status",
-    }
+    )
 
-    list_filter = ("status")
-    search_fields = ("user_email")
-    readonly_fields = ("user", "requested_at")
+    list_filter = ("status",)
+    search_fields = ("user_email",)
+    readonly_fields = ("user", "requested_at",)
 
     # Prevent removing the deletion requests by accident
     def has_delete_permission(self, request, obj=None):
