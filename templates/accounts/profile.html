@@ -12,6 +12,23 @@
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
     <link rel="stylesheet" href="{% static 'css/profile.css' %}">
 </head>
+
+<script>
+    const deleteModal = document.getElementById("delete-account-modal");
+    const openDeleteModal = document.getElementById("open-delete-modal");
+    const cancelDelete = document.getElementById("cancel-delete");
+
+    // Open the account deletion confirmation dialog
+    openDeleteModal.addEventListener("click", () => {
+        deleteModal.showModal();
+    });
+
+    // Close the dialog without deleting the account
+    cancelDelete.addEventListener("click", () => {
+        deleteModal.close();
+    });
+</script>
+
 <body>
 
 <header class="site-header">
@@ -150,54 +167,77 @@
                 <span aria-hidden="true">↗</span>
             </a>
         </section>
-
+        
         <section class="profile-card delete-account">
             <div class="profile-section-header">
-                <div>
-                    <h2>Usunięcie konta</h2>
-                    <p>
-                        Możesz zgłosić chęć usunięcia swojego konta.
-                        Jeśli brałeś udział w licytacji,
-                        zgłoszenie zostanie przekazane administratorowi.
-                    </p>
-                </div>
+                <h2>Usunięcie konta</h2>
+                <p>
+                    Możesz usunąć swoje konto lub zgłosić
+                    żądanie jego usunięcia.
+                </p>
             </div>
 
-            <form method="post" action="{% url 'delete_account' %}">
-                {% csrf_token %}
+            <button
+                type="button"
+                id="open-delete-modal"
+                class="profile-delete"
+            >
+                Usuń konto
+            </button>
+        </section>
 
-                <div class="profile-fields">
-                    <div class="profile-field">
-                        <label for="delete-password">
-                            Potwierdź hasło
-                        </label>
+        <dialog id="delete-account-modal" class="delete-modal">
+            <div class="delete-modal-content">
+                <h2>Czy na pewno chcesz usunąć konto?</h2>
 
-                        <input
-                            type="password"
-                            id="delete-password"
-                            name="password"
-                            autocomplete="current-password"
-                            required
-                        >
-                    </div>
-                </div>
+                <p>
+                    Ta czynność jest nieodwracalna.
+                    Jeśli brałeś udział w licytacji,
+                    Twoje konto zostanie dezaktywowane,
+                    a dane niezbędne do rozliczenia
+                    zostaną tymczasowo zachowane.
+                </p>
 
-                <label class="delete-confirm">
+                <form method="post" action="{% url 'delete_account' %}">
+                    {% csrf_token %}
+
                     <input
-                        type="checkbox"
+                        type="hidden"
                         name="confirm_delete"
                         value="yes"
+                    >
+
+                    <label for="delete-password">
+                        Potwierdź swoje hasło
+                    </label>
+
+                    <input
+                        type="password"
+                        id="delete-password"
+                        name="password"
+                        autocomplete="current-password"
                         required
                     >
-                    Potwierdzam chęć usunięcia konta.
-                </label>
 
-                <button type="submit" class="profile-delete">
-                    Usuń konto
-                </button>
-            </form>
-        </section>
-        
+                    <div class="delete-modal-actions">
+                        <button
+                            type="button"
+                            id="cancel-delete"
+                            class="delete-cancel"
+                        >
+                            Anuluj usuwanie konta
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="delete-confirm-button"
+                        >
+                            Tak, usuń konto
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
 
         <div class="profile-bottom">
             <a href="{% url 'account_change_password' %}">

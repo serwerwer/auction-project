@@ -82,13 +82,10 @@ class Pseudonym(models.Model):
     def __str__(self):
         return self.name
 
+
 # Class handling the deletion requests for accounts
 # with bid history
 class AccountDeletionRequest(models.Model):
-    class Status(models.TextChoices):
-        PENDING = "pending", "Oczekuje"
-        COMPLETED = "completed", "Zrealizowano"
-        REJECTED = "rejected", "Odmówiono"
 
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -100,14 +97,11 @@ class AccountDeletionRequest(models.Model):
 
     requested_at = models.DateTimeField(auto_now_add=True)
 
-    status = models.CharField(
-        max_length=20,
-        choices=Status.choices,
-        default=Status.PENDING,
-    )
+    had_bids = models.BooleanField(default=True)
 
     class Meta:
         verbose_name = "Żądanie usunięcia konta"
+        verbose_name_plural = "Żądanie usunięcia kont"
 
     def __str__(self):
-        return f"Żądanie #{self.pk} - {self.get_status_display()}"
+        return f"Żądanie usunięcia konta #{self.pk}"

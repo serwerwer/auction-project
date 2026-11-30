@@ -2,15 +2,15 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model, logout
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
+from django.db.models.deletion import ProtectedError
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
-from django.db.models.deletion import ProtectedError
 
 from auctions.models import Bid
 
 from .forms import ProfileForm
-from .models import Pseudonym, AccountDeletionRequest
+from .models import AccountDeletionRequest, Pseudonym
 
 # Get our custom User model
 User = get_user_model()
@@ -231,6 +231,7 @@ def account_profile(request):
         },
     )
 
+
 # Handle account deletion requests
 @login_required
 @require_POST
@@ -257,6 +258,7 @@ def delete_account(request):
         )
         return redirect("account_profile") """
 
+    # Verify user's password
     password = request.POST.get("password", "")
 
     if not request.user.check_password(password):
@@ -265,9 +267,7 @@ def delete_account(request):
 
     with transaction.atomic():
         # Lock the account during deletion
-        user = User.objects.select_for_update().get(
-            pk=request.user.pk
-        )
+        user = User.objects.select_for_update().get(pk=request.user.pk, is_active=True)
 
         # Check whether the account has any auction bids
         has_bids = Bid.objects.filter(user=user).exists()
@@ -288,29 +288,39 @@ def delete_account(request):
         else:
             # Delete account without auction bids
             try:
-                user.delete()
+                # Keep the deletion attempt in its own savepoint
+                with transaction.atomic():
+                    user.delete()
+
             except ProtectedError:
-                # Other protected relations need administrator review
+                # Accounts with other protected relations cannot be automatically deleted
                 AccountDeletionRequest.objects.get_or_create(
                     user=user,
-                    status=AccountDeletionRequest.Status.PENDING,
+                    defaults={"had_bids": False},
                 )
+
                 user.is_active = False
                 user.save(update_fields=["is_active"])
                 result = "pending"
+
             else:
                 result = "deleted"
 
     # End the user's current session by logging out
     logout(request)
 
-    if result == "pending":
-        messages.info(
-            request,
-            "Konto zostało zablokowane. "
-            "Żądanie usunięcia danych przekazano administratorowi.",
-        )
-    else:
-        messages.success(request, "Konto zostało usunięte.")
+    if result == "deleted":
+        return redirect("account_deleted")
 
-    return redirect("home")
+    return redirect("account_deletion_pending")
+
+
+# Page which shows confirmation after deleting the account
+def account_deleted(request):
+    return render(request, "accounts/account_deleted.html")
+
+
+# Page which shows a confirmation of receiving a deletion request
+# when the account cannot be automatically deleted
+def acocunt_deletion_pending(request):
+    return render(request, "acounts/account_deletion_pending.html")

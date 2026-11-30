@@ -53,14 +53,14 @@
 }
 
 .profile-section-header h2 {
-    font-size: 21px;
     margin: 0 0 8px;
+    font-size: 21px;
 }
 
 .profile-section-header p {
+    margin: 0;
     color: #777178;
     font-size: 13px;
-    margin: 0;
     line-height: 1.6;
 }
 
@@ -81,11 +81,12 @@
 }
 
 .profile-field input {
+    box-sizing: border-box;
     width: 100%;
     padding: 13px;
     border: 1px solid #dcd6dc;
     border-radius: 6px;
-    background: white;
+    background: #ffffff;
     font: inherit;
 }
 
@@ -96,7 +97,7 @@
 
 .profile-save {
     padding: 13px 22px;
-    color: white;
+    color: #ffffff;
     background: #191719;
     border: 0;
     border-radius: 6px;
@@ -164,8 +165,8 @@
 .profile-visibility,
 .profile-empty {
     margin: 20px 0;
-    font-size: 13px;
     color: #777178;
+    font-size: 13px;
 }
 
 .profile-link {
@@ -173,15 +174,19 @@
     justify-content: space-between;
     gap: 12px;
     padding: 15px 18px;
-    color: white;
+    color: #ffffff;
     background: #d93338;
     font-size: 13px;
     font-weight: 600;
+    text-decoration: none;
+    border-radius: 6px;
 }
 
 .profile-link:hover {
     background: #753b77;
 }
+
+/* Profile footer */
 
 .profile-bottom {
     display: flex;
@@ -204,6 +209,208 @@
     font-size: 12px;
 }
 
+/* Account deletion section */
+
+.delete-account {
+    margin-top: 32px;
+}
+
+.profile-delete {
+    padding: 13px 22px;
+    color: #ffffff;
+    background: #a52a36;
+    border: 0;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.profile-delete:hover {
+    background: #84212b;
+}
+
+.profile-delete:focus-visible {
+    outline: 3px solid #753b77;
+    outline-offset: 3px;
+}
+
+/* Account deletion modal */
+
+.delete-modal {
+    box-sizing: border-box;
+    width: min(460px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #191719;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+}
+
+.delete-modal::backdrop {
+    background: rgba(15, 10, 15, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+.delete-modal-content {
+    padding: 32px;
+}
+
+.delete-modal h2 {
+    margin: 0 0 16px;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+.delete-modal p {
+    margin: 0 0 26px;
+    color: #777178;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.delete-modal label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.delete-modal input[type="password"] {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dcd6dc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #191719;
+    font: inherit;
+    font-size: 14px;
+}
+
+.delete-modal input[type="password"]:focus {
+    outline: 2px solid #753b77;
+    outline-offset: 2px;
+}
+
+/* Modal action buttons */
+
+.delete-modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.delete-modal-actions button {
+    flex: 1;
+    min-width: 0;
+    min-height: 46px;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.delete-cancel {
+    color: #191719;
+    background: #ffffff;
+    border: 1px solid #dcd6dc;
+}
+
+.delete-cancel:hover {
+    background: #f8f6f7;
+}
+
+.delete-confirm-button {
+    color: #ffffff;
+    background: #a52a36;
+    border: 1px solid #a52a36;
+}
+
+.delete-confirm-button:hover {
+    background: #84212b;
+}
+
+.delete-modal-actions button:focus-visible {
+    outline: 3px solid #753b77;
+    outline-offset: 3px;
+}
+
+/* Account deletion result pages */
+
+.account-result {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 24px;
+    background: #f8f6f7;
+}
+
+.account-result-card {
+    box-sizing: border-box;
+    width: min(100%, 560px);
+    padding: 48px 40px;
+    background: #ffffff;
+    border: 1px solid #e8e3e8;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.account-result-card .eyebrow {
+    display: block;
+    color: #753b77;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.account-result-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin: 28px auto;
+    color: #24684a;
+    background: #e7f2eb;
+    border-radius: 50%;
+    font-size: 26px;
+}
+
+.account-result-card h1 {
+    margin: 0 0 20px;
+    font-family: Georgia, serif;
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.account-result-card p {
+    margin: 0 0 18px;
+    color: #777178;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.account-result-card p:last-child {
+    margin-bottom: 0;
+}
+
 /* Mobile layout */
 
 @media (max-width: 600px) {
@@ -223,33 +430,36 @@
         align-items: flex-start;
         flex-direction: column;
     }
-    
-    .delete-account {
-        margin-top: 32px;
+
+    .profile-bottom {
+        flex-wrap: wrap;
     }
 
-    .delete-confirm {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin: 20px 0;
-        font-size: 14px;
+    .delete-modal-content {
+        padding: 26px 22px;
     }
 
-    .delete-confirm input {
-        width: auto;
+    .delete-modal h2 {
+        font-size: 23px;
     }
 
-    .profile-delete {
-        background: #a52a36;
-        color: white;
-        border: none;
-        padding: 13px 24px;
-        border-radius: 6px;
-        cursor: pointer;
+    .delete-modal-actions {
+        flex-direction: column-reverse;
     }
 
-    .profile-delete:hover {
-        background: #84212b;
+    .delete-modal-actions button {
+        width: 100%;
+        flex: none;
+    }
+
+    .account-result-card {
+        padding: 36px 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-delete,
+    .delete-modal-actions button {
+        transition: none;
     }
 }

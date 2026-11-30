@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 
-from .models import Pseudonym, User, AccountDeletionRequest
+from .models import AccountDeletionRequest, Pseudonym, User
 
 
 # Register the custom User model in Django Admin
@@ -67,9 +67,16 @@ class CustomUserAdmin(UserAdmin):
 
 @admin.register(Pseudonym)
 class PseudonymAdmin(admin.ModelAdmin):
-    list_display = ("name", "assigned_to", "accepted_at",)
+    list_display = (
+        "name",
+        "assigned_to",
+        "accepted_at",
+    )
     search_fields = ("name",)
-    readonly_fields = ("assigned_to", "accepted_at",)
+    readonly_fields = (
+        "assigned_to",
+        "accepted_at",
+    )
     actions = None
 
     def get_readonly_fields(self, request, obj=None):
@@ -93,16 +100,24 @@ class AccountDeletionRequestAdmin(admin.ModelAdmin):
         "id",
         "user",
         "requested_at",
-        "status",
+        "had_bids",
     )
 
-    list_filter = ("status",)
-    search_fields = ("user_email",)
-    readonly_fields = ("user", "requested_at",)
+    list_display_links = None
+    list_select_related = ("user",)
+    ordering = ("-requested_at",)
+
+    # Disable bulk actions
+    actions = None
 
     # Prevent removing the deletion requests by accident
     def has_delete_permission(self, request, obj=None):
         return False
 
+    # Prevent manual creation of requests
     def has_add_permission(self, request):
+        return False
+
+    # Prevent editing existing requests
+    def has_change_permission(self, request, obj=None):
         return False
