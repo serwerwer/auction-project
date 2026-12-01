@@ -1,4 +1,3 @@
-
 from django.db.models import (
     BooleanField,
     Case,
@@ -10,12 +9,10 @@ from django.db.models import (
     Value,
     When,
 )
-
 from django.db.models.functions import Coalesce
 from django.utils import timezone
 
 from .models import Auction, AuctionPhoto
-
 
 VALID_STATUSES = {"all", "active", "closed"}
 
@@ -37,14 +34,10 @@ def get_auction_catalog(status="all", sort="ending"):
     now = timezone.now()
 
     # Pre-loading main photographs to avoid repeated queries
-    main_photos = AuctionPhoto.objects.filter(
-        is_main=True
-    ).order_by("pk")
+    main_photos = AuctionPhoto.objects.filter(is_main=True).order_by("pk")
 
     auctions = (
-        Auction.objects.annotate(
-            highest_bid=Max("bid__amount")
-        )
+        Auction.objects.annotate(highest_bid=Max("bid__amount"))
         .annotate(
             current_price=Coalesce(
                 F("highest_bid"),
@@ -81,9 +74,7 @@ def get_auction_catalog(status="all", sort="ending"):
         )
 
     elif status == "closed":
-        auctions = auctions.filter(
-            Q(closed=True) | Q(ends_at__lte=now)
-        )
+        auctions = auctions.filter(Q(closed=True) | Q(ends_at__lte=now))
 
     # Catalog sorting
     if sort == "price_asc":

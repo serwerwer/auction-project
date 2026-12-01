@@ -1,8 +1,8 @@
 from typing import ClassVar
 
 from django import forms
-from django.contrib.auth import get_user_model
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.utils import timezone
 from django.utils.html import format_html
 
@@ -44,7 +44,15 @@ class CustomSignupForm(forms.Form):
         user.last_name = self.cleaned_data["last_name"]
         user.terms_accepted_at = timezone.now()
         user.terms_version = settings.AUCTION_TERMS_VERSION
-        user.save(update_fields=["first_name", "last_name", "terms_accepted_at", "terms_version",])
+        user.save(
+            update_fields=[
+                "first_name",
+                "last_name",
+                "terms_accepted_at",
+                "terms_version",
+            ]
+        )
+
 
 # Use our custom User model
 User = get_user_model()

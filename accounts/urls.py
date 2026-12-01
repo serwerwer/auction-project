@@ -2,11 +2,11 @@ from django.urls import path
 
 from .views import (
     account_deleted,
-    account_profile,
     account_deletion_pending,
+    account_profile,
+    change_public_name,
     delete_account,
     pseudonym_settings,
-    change_public_name,
 )
 
 urlpatterns = [
@@ -39,5 +39,5 @@ urlpatterns = [
         "public-name/",
         change_public_name,
         name="change_public_name",
-    )
+    ),
 ]

@@ -1,11 +1,9 @@
-
 from django.shortcuts import render
 
 from auctions.catalog import (
     get_auction_catalog,
     get_catalog_filters,
 )
-
 
 HOME_AUCTION_LIMIT = 6
 

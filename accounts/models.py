@@ -32,7 +32,7 @@ class User(AbstractUser):
     # Choose whether to show the pseudonym in public bid history
     use_pseudonym = models.BooleanField(default=False)
 
-    # Store the date when the user accepted the terms 
+    # Store the date when the user accepted the terms
     # (this works as the is_accepted variable)
     terms_accepted_at = models.DateTimeField(
         null=True,

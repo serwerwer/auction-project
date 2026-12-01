@@ -1,15 +1,16 @@
 from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import ValidationError
+from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
-from django.http import HttpResponseForbidden
-from django.urls import reverse
 
+from .catalog import get_auction_catalog, get_catalog_filters
 from .forms import BidForm
 from .models import Auction, Bid
 from .services import place_bid
-from .catalog import get_auction_catalog, get_catalog_filters
+
 
 @require_http_methods(["GET", "POST"])
 def auction_detail_and_bid(request, auction_id):
