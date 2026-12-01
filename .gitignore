@@ -220,6 +220,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# images 
-.png 
-.jpg
+# Automatically collected static files
+/staticfiles/
+
