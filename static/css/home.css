@@ -353,21 +353,28 @@ a {
 /* Footer */
 
 .site-footer {
-    padding: 28px 0;
-    background: var(--ink);
+    padding: 28px 24px;
+    background: #221f20;
     color: #ffffff;
 }
 
 .footer-inner {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    font-size: 11px;
-    letter-spacing: 0.04em;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
 }
 
-.footer-inner a:hover {
-    color: #ff8c92;
+.site-footer a {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.site-footer a:hover {
+    color: #d6abbc;
 }
 
 /* Responsive layout */

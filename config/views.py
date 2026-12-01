@@ -42,3 +42,7 @@ def home(request):
             "auctions": auction_items,
         },
     )
+
+# Display the privacy policy page
+def privacy_policy(request):
+    return render(request, "privacy_policy.html")
