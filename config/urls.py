@@ -20,7 +20,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
-from config.views import home
+from config.views import home, privacy_policy
 
 urlpatterns = [
     path("", home, name="home"),
@@ -30,6 +30,7 @@ urlpatterns = [
     ),  # the part of the URL after auctions/ should be handled by that module
     path("accounts/", include("allauth.urls")),
     path("accounts/", include("accounts.urls")),
+    path("polityka-prywatnosci", privacy_policy, name="privacy_policy"),
 ]
 
 # This is a stting only relevant for development.

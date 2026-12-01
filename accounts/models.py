@@ -32,6 +32,20 @@ class User(AbstractUser):
     # Choose whether to show the pseudonym in public bid history
     use_pseudonym = models.BooleanField(default=False)
 
+    # Store the date when the user accepted the terms
+    # (this works as the is_accepted variable)
+    terms_accepted_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    # Store the accepted version of the terms
+    terms_version = models.CharField(
+        max_length=20,
+        blank=True,
+        default="",
+    )
+
     # Display the email when representing a user as text
     def __str__(self):
         return self.email
@@ -81,3 +95,27 @@ class Pseudonym(models.Model):
     # Display the pseudonym instead of the deafault ID
     def __str__(self):
         return self.name
+
+
+# Class handling the deletion requests for accounts
+# with bid history
+class AccountDeletionRequest(models.Model):
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="deletion_request",
+    )
+
+    requested_at = models.DateTimeField(auto_now_add=True)
+
+    had_bids = models.BooleanField(default=True)
+
+    class Meta:
+        verbose_name = "Żądanie usunięcia konta"
+        verbose_name_plural = "Żądanie usunięcia kont"
+
+    def __str__(self):
+        return f"Żądanie usunięcia konta #{self.pk}"

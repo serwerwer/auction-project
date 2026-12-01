@@ -1,30 +1,16 @@
 
+{% extends "base.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% block title %}
+    Moje konto | Krakowski Bal
+{% endblock %}
 
-    <title>Moje konto | Krakowski Bal</title>
-
-    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% block extra_css %}
     <link rel="stylesheet" href="{% static 'css/profile.css' %}">
-</head>
-<body>
+{% endblock %}
 
-<header class="site-header">
-    <div class="container header-inner">
-        <a href="{% url 'home' %}" class="profile-brand">
-            KRAKOWSKI BAL
-        </a>
-
-        <a href="{% url 'home' %}" class="back-link">
-            ← Wróć do aukcji
-        </a>
-    </div>
-</header>
+{% block content %}
 
 <main class="profile-main">
     <div class="profile-container">
@@ -80,67 +66,104 @@
 
         <section class="profile-card">
             <div class="profile-section-header">
-                <div>
-                    <h2>Adres e-mail</h2>
-                    <p>Adres używany do logowania</p>
-                </div>
+                <h2>Adres e-mail</h2>
+                <p>Adres używany do logowania</p>
             </div>
 
-            <div class="profile-data-row">
+            <div class="profile-email">
                 <span>{{ user.email }}</span>
-
-                <a href="{% url 'account_email' %}">
-                    Zarządzaj e-mailem ↗
-                </a>
             </div>
+
+            <a
+                href="{% url 'account_email' %}"
+                class="profile-link"
+            >
+                Zarządzaj e-mailem
+                <span aria-hidden="true">↗</span>
+            </a>
         </section>
 
         <section class="profile-card">
             <div class="profile-section-header">
-                <div>
-                    <h2>Pseudonim aukcyjny</h2>
-                    <p>
-                        Wybierz, jak inni uczestnicy widzą Cię
-                        podczas licytacji
-                    </p>
+                <h2>Zmiana hasła</h2>
+                <p>
+                    Możesz zmienić hasło używane do logowania na swoje konto.
+                </p>
+            </div>
+
+            <a
+                href="{% url 'account_change_password' %}"
+                class="profile-link"
+            >
+                Zmień hasło
+                <span aria-hidden="true">↗</span>
+            </a>
+        </section>
+
+        <section class="profile-card">
+            <div class="profile-section-header">
+                <h2>Wybierz jak wyświetlasz się podczas aukcji</h2>
+                <p>
+                    Wybierz, jak inni uczestnicy widzą Cię
+                    podczas licytacji
+                </p>
+            </div>
+
+            <div class="profile-visibility-panel">
+                <span class="profile-data-label">
+                    Aktualnie widoczna nazwa
+                </span>
+
+                <strong class="profile-visible-name">
+                    {{ user.public_bidder_name }}
+                </strong>
+
+                <div class="profile-visibility-settings">
+                    <h3>Zmień widoczność w aukcjach:</h3>
+
+                    {% if pseudonym %}
+                        <div class="profile-visibility-options">
+                            <form method="post" action="{% url 'change_public_name' %}">
+                                {% csrf_token %}
+                                <button
+                                    type="submit"
+                                    name="action"
+                                    value="use_real_name"
+                                    class="profile-visibility-button {% if not user.use_pseudonym %}is-active{% endif %}"
+                                    {% if not user.use_pseudonym %}disabled{% endif %}
+                                >
+                                    Imię i nazwisko
+                                </button>
+                            </form>
+
+                            <form method="post" action="{% url 'change_public_name' %}">
+                                {% csrf_token %}
+                                <button
+                                    type="submit"
+                                    name="action"
+                                    value="use_pseudonym"
+                                    class="profile-visibility-button {% if user.use_pseudonym %}is-active{% endif %}"
+                                    {% if user.use_pseudonym %}disabled{% endif %}
+                                >
+                                    Pseudonim
+                                </button>
+                            </form>
+                        </div>
+
+                        <p class="profile-visibility-note">
+                            Zmiana widoczności dotyczy również Twoich
+                            wcześniejszych ofert we wszystkich aukcjach.
+                        </p>
+                    {% else %}
+                        <p class="profile-empty">
+                            Nie masz jeszcze przypisanego pseudonimu.
+                            Wylosuj go, aby móc zmienić widoczność.
+                        </p>
+                    {% endif %}
                 </div>
             </div>
 
-            {% if pseudonym %}
-                <div class="profile-pseudonym">
-                    <div>
-                        <span class="profile-data-label">
-                            Twój pseudonim
-                        </span>
-
-                        <strong>{{ pseudonym.name }}</strong>
-                    </div>
-
-                    {% if user.use_pseudonym %}
-                        <span class="profile-status active">
-                            Aktywny
-                        </span>
-                    {% else %}
-                        <span class="profile-status">
-                            Nieaktywny
-                        </span>
-                    {% endif %}
-                </div>
-
-                <p class="profile-visibility">
-                    Aktualnie widoczna nazwa:
-                    <strong>{{ user.public_bidder_name }}</strong>
-                </p>
-            {% else %}
-                <p class="profile-empty">
-                    Nie masz jeszcze przypisanego pseudonimu
-                </p>
-            {% endif %}
-
-            <a
-                href="{% url 'pseudonym_settings' %}"
-                class="profile-link"
-            >
+            <a href="{% url 'pseudonym_settings' %}" class="profile-link">
                 {% if pseudonym %}
                     Zarządzaj pseudonimem
                 {% else %}
@@ -151,17 +174,93 @@
             </a>
         </section>
 
-        <div class="profile-bottom">
-            <a href="{% url 'account_change_password' %}">
-                Zmień hasło
-            </a>
+        <section class="profile-card delete-account">
+            <div class="profile-section-header">
+                <h2>Usunięcie konta</h2>
+                <p>
+                    Możesz usunąć swoje konto lub zgłosić
+                    żądanie jego usunięcia.
+                </p>
+            </div>
 
-            <a href="{% url 'account_logout' %}">
-                Wyloguj się
-            </a>
-        </div>
+            <button
+                type="button"
+                id="open-delete-modal"
+                class="profile-delete"
+            >
+                Usuń konto
+            </button>
+        </section>
+
+        <dialog id="delete-account-modal" class="delete-modal">
+            <div class="delete-modal-content">
+                <h2>Czy na pewno chcesz usunąć konto?</h2>
+
+                <p>
+                    Ta czynność jest nieodwracalna.
+                    Jeśli brałeś udział w licytacji,
+                    Twoje konto zostanie dezaktywowane,
+                    a dane niezbędne do rozliczenia
+                    zostaną tymczasowo zachowane.
+                </p>
+
+                <form method="post" action="{% url 'delete_account' %}">
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="confirm_delete"
+                        value="yes"
+                    >
+
+                    <label for="delete-password">
+                        Potwierdź swoje hasło
+                    </label>
+
+                    <input
+                        type="password"
+                        id="delete-password"
+                        name="password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <div class="delete-modal-actions">
+                        <button
+                            type="button"
+                            id="cancel-delete"
+                            class="delete-cancel"
+                        >
+                            Anuluj usuwanie konta
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="delete-confirm-button"
+                        >
+                            Tak, usuń konto
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </dialog>
     </div>
 </main>
 
-</body>
-</html>
+<script>
+    const deleteModal = document.getElementById("delete-account-modal");
+    const openDeleteModal = document.getElementById("open-delete-modal");
+    const cancelDelete = document.getElementById("cancel-delete");
+
+    // Open the account deletion confirmation dialog
+    openDeleteModal.addEventListener("click", () => {
+        deleteModal.showModal();
+    });
+
+    // Close the dialog without deleting the account
+    cancelDelete.addEventListener("click", () => {
+        deleteModal.close();
+    });
+</script>
+
+{% endblock %}

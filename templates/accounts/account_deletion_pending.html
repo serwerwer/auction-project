@@ -1,0 +1,43 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Zgłoszenie przyjęte | Krakowski Bal</title>
+
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+</head>
+<body>
+    <main class="account-result">
+        <section class="account-result-card">
+            <span class="eyebrow">KRAKOWSKI BAL</span>
+
+            <div class="account-result-icon" aria-hidden="true">✓</div>
+
+            <h1>Przyjęliśmy Twoje zgłoszenie.</h1>
+
+            <p>
+                Twoje konto zostało dezaktywowane
+                i nastąpiło wylogowanie.
+            </p>
+
+            <p>
+                Ponieważ brałeś udział w aukcji,
+                dane niezbędne do jej rozliczenia
+                zostaną tymczasowo zachowane.
+            </p>
+
+            <p>
+                Zgodnie z regulaminem, zakończenie procesu usuwania danych
+                nastąpi najpóźniej 31 marca 2027 roku.
+            </p>
+
+            <p>Możesz zamknąć tę stronę.</p>
+        </section>
+    </main>
+</body>
+</html>

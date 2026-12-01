@@ -1,20 +1,32 @@
 
-/* Define the basic visual style for authentication pages */
+/* Authentication page colors */
+
 :root {
     font-family: Inter, Arial, sans-serif;
-    color: #242321;
-    background: #f7f5f0;
+    color: #221f20;
+    background: #f8f6f4;
+
+    --auth-primary: #6b2d46;
+    --auth-primary-hover: #87435e;
+    --auth-text: #221f20;
+    --auth-muted: #71696b;
+    --auth-border: #e7e0dd;
+    --auth-surface: #fcfbfa;
+    --auth-error: #b42330;
+    --auth-error-border: #d94146;
+    --auth-error-background: #fff1f1;
 }
 
-/* Keep the layout readable on desktop and mobile */
+/* Authentication page layout */
+
 body {
     margin: 0;
 }
 
 .page {
+    box-sizing: border-box;
     min-height: 100vh;
     padding: 32px 20px;
-    box-sizing: border-box;
 }
 
 .site-header {
@@ -23,32 +35,52 @@ body {
 }
 
 .brand {
-    color: #242321;
+    color: var(--auth-text);
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-decoration: none;
 }
 
-/* Display account forms inside a centered card */
+.brand:hover {
+    color: var(--auth-primary);
+}
+
+/* Authentication card */
+
 .auth-card {
+    box-sizing: border-box;
     max-width: 480px;
     margin: 0 auto;
     padding: 36px;
-    background: #fff;
-    border: 1px solid #e9e6df;
+    background: #ffffff;
+    border: 1px solid var(--auth-border);
     border-radius: 16px;
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.04);
 }
 
 h1 {
+    margin-top: 0;
     font-size: 28px;
     line-height: 1.2;
-    margin-top: 0;
 }
 
 p {
     line-height: 1.6;
+}
+
+/* Form fields */
+
+.signup-field {
+    margin-bottom: 18px;
+}
+
+.signup-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--auth-text);
+    font-size: 13px;
+    font-weight: 600;
 }
 
 input:not([type="checkbox"]):not([type="radio"]),
@@ -59,35 +91,190 @@ select {
     margin-top: 6px;
     border: 1px solid #d8d5ce;
     border-radius: 8px;
+    background: #ffffff;
+    color: var(--auth-text);
     font: inherit;
 }
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus {
+    border-color: var(--auth-primary);
+    outline: 2px solid rgba(107, 45, 70, 0.18);
+    outline-offset: 2px;
+}
+
+/* Buttons */
 
 button,
 input[type="submit"] {
     padding: 12px 18px;
     border: 0;
     border-radius: 8px;
-    background: #282724;
-    color: white;
+    background: var(--auth-primary);
+    color: #ffffff;
     font: inherit;
+    font-weight: 600;
     cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
 }
 
 button:hover,
 input[type="submit"]:hover {
-    background: #44413c;
+    background: var(--auth-primary-hover);
 }
 
-a {
-    color: #49443a;
+button:focus-visible,
+input[type="submit"]:focus-visible {
+    outline: 3px solid #b77c94;
+    outline-offset: 3px;
 }
+
+/* Links */
+
+a {
+    color: var(--auth-primary);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--auth-primary-hover);
+}
+
+/* Messages */
 
 .messages {
     margin-bottom: 24px;
     padding: 12px 16px;
-    background: #f1f5ee;
+    background: #edf3df;
+    border: 1px solid #cfdbac;
     border-radius: 8px;
+    color: #586d29;
+    font-size: 13px;
+    line-height: 1.6;
 }
+
+/* Signup terms acceptance */
+
+.signup-terms {
+    margin: 26px 0 20px;
+    padding: 18px;
+    background: var(--auth-surface);
+    border: 1px solid var(--auth-border);
+    border-radius: 10px;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.signup-terms label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--auth-text);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.signup-terms input[type="checkbox"] {
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin: 1px 0 0;
+    accent-color: var(--auth-primary);
+    cursor: pointer;
+}
+
+.signup-terms-link {
+    margin: 10px 0 0 28px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.signup-terms-link a {
+    color: var(--auth-primary);
+    font-weight: 600;
+}
+
+.signup-terms-link a:hover {
+    color: var(--auth-primary-hover);
+}
+
+/* Signup validation errors */
+
+.signup-terms-error {
+    display: none;
+    margin: 10px 0 0 28px;
+    color: var(--auth-error);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.signup-terms.is-invalid,
+.signup-terms:has(.signup-terms-error:not(:empty)) {
+    background: var(--auth-error-background);
+    border-color: var(--auth-error-border);
+}
+
+.signup-terms.is-invalid .signup-terms-error,
+.signup-terms-error:not(:empty) {
+    display: block;
+}
+
+.signup-terms.is-invalid input[type="checkbox"] {
+    outline: 2px solid var(--auth-error-border);
+    outline-offset: 2px;
+}
+
+.signup-terms-error .errorlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* General Django form errors */
+
+.errorlist {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: var(--auth-error);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.signup-field:has(.errorlist) input {
+    border-color: var(--auth-error-border);
+    background: #fffafa;
+}
+
+/* Signup submit button */
+
+.signup-submit {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 20px;
+    background: var(--auth-primary);
+    color: #ffffff;
+    border: 1px solid var(--auth-primary);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.signup-submit:hover {
+    background: var(--auth-primary-hover);
+    border-color: var(--auth-primary-hover);
+}
+
+/* Mobile layout */
 
 @media (max-width: 600px) {
     .site-header {
@@ -96,5 +283,91 @@ a {
 
     .auth-card {
         padding: 24px;
+    }
+
+    .signup-terms {
+        padding: 15px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    button,
+    input[type="submit"],
+    .signup-terms {
+        transition: none;
+    }
+}
+
+/* Signup form spacing */
+
+.auth-card h1 {
+    margin-bottom: 32px;
+}
+
+.signup-field {
+    margin-bottom: 24px;
+}
+
+.signup-field label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.signup-field input {
+    margin-top: 0;
+    min-height: 48px;
+}
+
+/* Terms acceptance spacing */
+
+.signup-terms {
+    margin: 34px 0 28px;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.signup-terms label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.signup-terms input[type="checkbox"] {
+    margin-top: 2px;
+}
+
+.signup-terms-link {
+    margin: 10px 0 0 30px;
+}
+
+/* Registration button */
+
+.signup-submit {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* Mobile spacing */
+
+@media (max-width: 600px) {
+    .auth-card h1 {
+        margin-bottom: 26px;
+    }
+
+    .signup-field {
+        margin-bottom: 20px;
+    }
+
+    .signup-terms {
+        margin: 28px 0 24px;
+        padding: 16px;
     }
 }

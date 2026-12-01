@@ -30,7 +30,7 @@ DEBUG = os.getenv("DJANGO_DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = []
 
-# Needed for deployment 
+# Needed for deployment
 # when on render include render hostname in allowed hosts
 # locally nothing happens
 if os.getenv("RENDER_EXTERNAL_HOSTNAME"):
@@ -151,9 +151,11 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = "static/" # how the browser accesses files 
-STATICFILES_DIRS = [BASE_DIR / "static"] # This tells Django where to look for static files
-STATIC_ROOT = BASE_DIR/ "staticfiles" # defines destination for collectstatic command
+STATIC_URL = "static/"  # how the browser accesses files
+STATICFILES_DIRS = [
+    BASE_DIR / "static"
+]  # This tells Django where to look for static files
+STATIC_ROOT = BASE_DIR / "staticfiles"  # defines destination for collectstatic command
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
@@ -199,3 +201,6 @@ ACCOUNT_EMAIL_VERIFICATION = "mandatory"
 
 LOGIN_REDIRECT_URL = "/"
 ACCOUNT_LOGOUT_REDIRECT_URL = "/"
+
+AUCTION_TERMS_VERSION = "1.0"
+AUCTION_TERMS_URL = "https://google.com"
