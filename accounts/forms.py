@@ -2,9 +2,12 @@ from typing import ClassVar
 
 from django import forms
 from django.contrib.auth import get_user_model
+from django.conf import settings
+from django.utils import timezone
+from django.utils.html import format_html
 
 
-# Add first and last name fields to user registration
+# Add terms, first and last name fields to user registration
 class CustomSignupForm(forms.Form):
     first_name = forms.CharField(
         label="Imię",
@@ -20,13 +23,28 @@ class CustomSignupForm(forms.Form):
         strip=True,
     )
 
+    # Require acceptance of the auction terms
+    terms_accepted = forms.BooleanField(
+        label="Akceptuję regulamin aukcji",
+        required=True,
+        help_text=format_html(
+            '<a href="{}" target="_blank" rel="noopener noreferrer">'
+            "Przeczytaj regulamin</a>",
+            settings.AUCTION_TERMS_URL,
+        ),
+        error_messages={
+            "required": "Aby się zarejestrować, musisz zaakceptować regulamin.",
+        },
+    )
+
     # Saving additional fields to our custom User model
     # allauth handles email, password and email verification
     def signup(self, request, user):
         user.first_name = self.cleaned_data["first_name"]
         user.last_name = self.cleaned_data["last_name"]
-        user.save(update_fields=["first_name", "last_name"])
-
+        user.terms_accepted_at = timezone.now()
+        user.terms_version = settings.AUCTION_TERMS_VERSION
+        user.save(update_fields=["first_name", "last_name", "terms_accepted_at", "terms_version",])
 
 # Use our custom User model
 User = get_user_model()

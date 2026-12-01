@@ -1,0 +1,49 @@
+{% extends "account/base_entrance.html" %}
+{% load i18n %}
+
+{% block head_title %}
+    Rejestracja
+{% endblock head_title %}
+
+{% block content %}
+    <h1>Utwórz konto</h1>
+
+    <form method="post" action="{% url 'account_signup' %}" novalidate>
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            {% if field.is_hidden %}
+                {{ field }}
+            {% elif field.name != "terms_accepted" %}
+                <div class="signup-field">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endif %}
+        {% endfor %}
+
+        <div class="signup-terms">
+            <label for="{{ form.terms_accepted.id_for_label }}">
+                {{ form.terms_accepted }}
+                Akceptuję regulamin aukcji
+            </label>
+
+            <div class="signup-terms-link">
+                {{ form.terms_accepted.help_text }}
+            </div>
+
+            {% if form.terms_accepted.errors %}
+                <div class="signup-terms-error">
+                    {{ form.terms_accepted.errors }}
+                </div>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="signup-submit">
+            Zarejestruj się
+        </button>
+    </form>
+{% endblock content %}

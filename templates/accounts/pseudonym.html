@@ -6,130 +6,298 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Pseudonim | Krakowski Bal</title>
+
     <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
     <style>
+        /* Pseudonym page layout */
+
+        .pseudonym-page {
+            min-height: 100vh;
+            padding: 64px 24px 96px;
+            background: #f8f6f4;
+            color: #221f20;
+        }
+
         .pseudonym-panel {
-            max-width: 580px;
-            margin: 70px auto;
-            padding: 36px;
-            border: 1px solid #e8e3e8;
-            background: white;
+            box-sizing: border-box;
+            width: 100%;
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 40px;
+            background: #ffffff;
+            border: 1px solid #e7e0dd;
+            border-radius: 16px;
+        }
+
+        .pseudonym-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #71696b;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .pseudonym-back:hover {
+            color: #6b2d46;
         }
 
         .pseudonym-panel h1 {
+            margin: 32px 0 16px;
+            color: #221f20;
             font-family: Georgia, serif;
-            font-size: 38px;
+            font-size: clamp(32px, 5vw, 42px);
             font-weight: 400;
+            line-height: 1.2;
         }
 
-        .pseudonym-name {
-            margin: 30px 0;
-            padding: 32px;
-            background: #f8f6f7;
-            text-align: center;
-            font-family: Georgia, serif;
-            font-size: 32px;
-            color: #753b77;
+        .pseudonym-panel h2 {
+            margin: 30px 0 16px;
+            color: #221f20;
+            font-size: 20px;
         }
+
+        .pseudonym-description {
+            margin: 0 0 22px;
+            color: #71696b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* Pseudonym name */
+
+        .pseudonym-name {
+            margin: 24px 0;
+            padding: 28px 20px;
+            background: #fcfbfa;
+            border: 1px solid #e7e0dd;
+            border-radius: 12px;
+            color: #221f20;
+            font-family: Georgia, serif;
+            font-size: clamp(23px, 4vw, 32px);
+            text-align: center;
+            line-height: 1.3;
+            overflow-wrap: anywhere;
+        }
+
+        /* Visibility choices */
+
+        .visibility-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 18px 0 24px;
+        }
+
+        .visibility-options form {
+            margin: 0;
+        }
+
+        .visibility-button {
+            min-height: 48px;
+            padding: 12px 20px;
+            background: #ffffff;
+            color: #221f20;
+            border: 1px solid #dcd6d4;
+            border-radius: 8px;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .visibility-button:hover {
+            background: #f5f3f1;
+            border-color: #bfb7b4;
+        }
+
+        .visibility-button.is-active {
+            background: #e8f2df;
+            color: #355a2b;
+            border-color: #8eae73;
+            cursor: default;
+        }
+
+        .visibility-button.is-active:hover {
+            background: #e8f2df;
+            border-color: #8eae73;
+        }
+
+        .visibility-button:focus-visible {
+            outline: 3px solid #8eae73;
+            outline-offset: 3px;
+        }
+
+        /* Drawing actions */
 
         .pseudonym-actions {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
+            margin: 22px 0;
         }
 
-        .pseudonym-actions button {
-            padding: 14px 20px;
-            cursor: pointer;
-            border: 1px solid #191719;
-            background: white;
+        .pseudonym-actions form {
+            margin: 0;
+        }
+
+        .pseudonym-action-button {
+            min-height: 48px;
+            padding: 12px 20px;
+            color: #ffffff;
+            background: #6b2d46;
+            border: 1px solid #6b2d46;
+            border-radius: 8px;
             font: inherit;
-        }
-
-        .pseudonym-actions .accept-button {
-            background: #d93338;
-            color: white;
-            border-color: #d93338;
-        }
-
-        .warning {
-            color: #8b3535;
             font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition:
+                background 0.2s ease,
+                border-color 0.2s ease;
+        }
+
+        .pseudonym-action-button:hover {
+            background: #87435e;
+            border-color: #87435e;
+        }
+
+        .pseudonym-action-button.secondary {
+            color: #6b2d46;
+            background: #ffffff;
+            border-color: #bca3ae;
+        }
+
+        .pseudonym-action-button.secondary:hover {
+            background: #f5edf1;
+        }
+
+        .pseudonym-action-button:focus-visible {
+            outline: 3px solid #b77c94;
+            outline-offset: 3px;
+        }
+
+        /* Information and feedback */
+
+        .pseudonym-current {
+            margin: 24px 0 12px;
+            color: #71696b;
+            font-size: 14px;
             line-height: 1.6;
         }
 
-        .message {
-            padding: 12px;
-            margin-bottom: 12px;
-            background: #f8f6f7;
+        .pseudonym-current strong {
+            color: #221f20;
+        }
+
+        .pseudonym-warning {
+            margin-top: 20px;
+            padding: 14px 16px;
+            background: #f7f3f1;
+            border-left: 3px solid #6b2d46;
+            border-radius: 0 8px 8px 0;
+            color: #71696b;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .pseudonym-message {
+            margin: 12px 0;
+            padding: 14px 16px;
+            background: #f4f0e5;
+            border: 1px solid #e7ddc9;
+            border-radius: 8px;
+            color: #221f20;
+            font-size: 13px;
+        }
+
+        /* Mobile layout */
+
+        @media (max-width: 600px) {
+            .pseudonym-page {
+                padding: 24px 16px 64px;
+            }
+
+            .pseudonym-panel {
+                padding: 26px 22px;
+            }
+
+            .pseudonym-panel h1 {
+                margin-top: 26px;
+            }
+
+            .visibility-options,
+            .pseudonym-actions {
+                flex-direction: column;
+            }
+
+            .visibility-options form,
+            .pseudonym-actions form {
+                width: 100%;
+            }
+
+            .visibility-button,
+            .pseudonym-action-button {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pseudonym-back,
+            .visibility-button,
+            .pseudonym-action-button {
+                transition: none;
+            }
         }
     </style>
 </head>
+
 <body>
-    <main class="container">
+    <main class="pseudonym-page">
         <section class="pseudonym-panel">
-            <a href="{% url 'home' %}">← Wróć do aukcji</a>
+
+            <a href="{% url 'account_profile' %}" class="pseudonym-back">
+                ← Wróć do mojego konta
+            </a>
 
             <h1>Twój pseudonim</h1>
 
             {% for message in messages %}
-                <p class="message">{{ message }}</p>
+                <div class="pseudonym-message" role="status">
+                    {{ message }}
+                </div>
             {% endfor %}
 
             {% if accepted %}
-                <p>Twój przypisany pseudonim:</p>
+
+                <p class="pseudonym-description">
+                    Twój przypisany pseudonim:
+                </p>
 
                 <div class="pseudonym-name">
                     {{ accepted.name }}
                 </div>
 
-                <p>
-                    Pseudonim jest do Ciebie przypisany na stałe.
-                    Możesz jednak zdecydować, jak inni
-                    uczestnicy widzą Cię podczas licytacji.
-                </p>
-
-                <h2>Widoczność w aukcjach</h2>
-
-                <form method="post" class="pseudonym-actions">
-                    {% csrf_token %}
-
-                    <button
-                        type="submit"
-                        name="action"
-                        value="use_real_name"
-                        {% if not user.use_pseudonym %}disabled{% endif %}
-                    >
-                        Imię i nazwisko
-                    </button>
-
-                    <button
-                        type="submit"
-                        name="action"
-                        value="use_pseudonym"
-                        class="accept-button"
-                        {% if user.use_pseudonym %}disabled{% endif %}
-                    >
-                        Pseudonim
-                    </button>
-                </form>
-
-                <p>
-                    Aktualnie inni widzą Cię jako:
-                    <strong>{{ user.public_bidder_name }}</strong>
-                </p>
-
-                <p class="warning">
-                    UWAGA! Zmiana dotyczy również Twoich wcześniejszych
-                    ofert we wszystkich aukcjach.
+                <p class="pseudonym-description">
+                    Masz już przypisany pseudonim, którego nie można zmienić. 
+                    Jeśli nie chcesz go używać, możesz wybrać opcję, by inni uczestnicy aukcji widzieli Twoje imię i nazwisko. 
+                    Zmiany tej możesz dokonać w ustawieniach konta.
                 </p>
 
             {% else %}
-                <p>
-                    Domyślnie inni uczestnicy widzą
-                    Twoje imię i nazwisko.
-                    Możesz zamiast tego używać pseudonimu.
+
+                <p class="pseudonym-description">
+                    Domyślnie inni uczestnicy widzą Twoje imię
+                    i nazwisko. Możesz zamiast tego używać pseudonimu.
                 </p>
 
                 {% if candidate %}
@@ -139,9 +307,16 @@
                 {% endif %}
 
                 <div class="pseudonym-actions">
+
                     <form method="post">
                         {% csrf_token %}
-                        <button type="submit" name="action" value="draw">
+
+                        <button
+                            type="submit"
+                            name="action"
+                            value="draw"
+                            class="pseudonym-action-button {% if candidate %}secondary{% endif %}"
+                        >
                             {% if candidate %}
                                 Losuj ponownie
                             {% else %}
@@ -153,27 +328,31 @@
                     {% if candidate %}
                         <form method="post">
                             {% csrf_token %}
+
                             <button
                                 type="submit"
                                 name="action"
                                 value="accept"
-                                class="accept-button"
+                                class="pseudonym-action-button"
                             >
                                 Akceptuję pseudonim
                             </button>
                         </form>
                     {% endif %}
+
                 </div>
 
-                <p class="warning">
+                <div class="pseudonym-warning">
                     Po zaakceptowaniu pseudonim zostanie
                     przypisany do Twojego konta na stałe.
                     Nie będzie można go zmienić ani wylosować nowego.
                     W każdej chwili możesz jednak wybrać,
                     czy inni uczestnicy mają widzieć Twój pseudonim,
                     czy imię i nazwisko.
-                </p>
+                </div>
+
             {% endif %}
+
         </section>
     </main>
 </body>

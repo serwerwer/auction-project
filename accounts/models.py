@@ -32,6 +32,20 @@ class User(AbstractUser):
     # Choose whether to show the pseudonym in public bid history
     use_pseudonym = models.BooleanField(default=False)
 
+    # Store the date when the user accepted the terms 
+    # (this works as the is_accepted variable)
+    terms_accepted_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    # Store the accepted version of the terms
+    terms_version = models.CharField(
+        max_length=20,
+        blank=True,
+        default="",
+    )
+
     # Display the email when representing a user as text
     def __str__(self):
         return self.email
