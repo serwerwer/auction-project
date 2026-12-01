@@ -1,59 +1,183 @@
 
+{% extends "base.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Aukcje charytatywne </title>
-    <link rel="stylesheet" href="{% static 'auctions/auction_list.css' %}">
-</head>
-<body>
-    <main class="container">
-        <header class="page-header">
-            <h1>Aukcje charytatywne</h1>
-            <p>Przeglądaj aktualne aukcje i wspieraj szczytny cel.</p>
-        </header>
+{% block title %}
+    Wszystkie aukcje | Krakowski Bal
+{% endblock %}
 
-        <div class="auction-grid">
-            {% for auction in active_auction_list %}
+{% block extra_css %}
+    <link
+        rel="stylesheet"
+        href="{% static 'auctions/auction_list.css' %}"
+    >
+{% endblock %}
 
-                <a class="auction-card"
-                   href="{% url 'auctions:detail' auction_id=auction.id %}">
+{% block content %}
 
-                    <div class="auction-image">
-                        {% with photo=auction.main_photo %}
-                            {% if photo %}
-                                <img src="{{ photo.image.url }}"
-                                    alt="{{ auction.title }}"
-                                    loading="lazy">
-                            {% else %}
-                                <div class="photo-placeholder">
-                                    Brak zdjęcia
-                                </div>
-                            {% endif %}
-                        {% endwith %}
-                    </div>
+    <section class="catalog-page">
 
-                    <div class="auction-details">
-                        <h2>{{ auction.title }}</h2>
+        <div class="container">
 
-                        <p class="price-label">Cena wywoławcza</p>
-                        <p class="price">
-                            {{ auction.starting_price|floatformat:2 }} zł
-                        </p>
+            <!-- Breadcrumb -->
 
-                        <p class="deadline">
-                            Koniec: {{ auction.ends_at|date:"d.m.Y, H:i" }}
-                        </p>
-                    </div>
+            <nav class="breadcrumbs" aria-label="Ścieżka nawigacji">
+                <a href="{% url 'home' %}">
+                    Strona główna
                 </a>
 
-            {% empty %}
-                <p>Obecnie nie ma aktywnych aukcji.</p>
-            {% endfor %}
+                <span aria-hidden="true">/</span>
+
+                <span aria-current="page">
+                    Wszystkie aukcje
+                </span>
+            </nav>
+
+            <!-- Page heading -->
+
+            <header class="catalog-header">
+
+                <span class="eyebrow">
+                    KATALOG
+                </span>
+
+                <h1 class="display-heading">
+                    Wszystkie aukcje
+                </h1>
+
+                <p>
+                    Przeglądaj przedmioty, wybieraj swoich faworytów
+                    i wspieraj cele charytatywne Krakowskiego Balu.
+                </p>
+
+            </header>
+
+            <!-- Catalog filters -->
+
+            <div class="catalog-toolbar">
+
+                <form method="get" class="catalog-filter">
+
+                    <div class="catalog-field">
+
+                        <label for="catalog-status">
+                            Status aukcji
+                        </label>
+
+                        <select
+                            name="status"
+                            id="catalog-status"
+                        >
+                            <option
+                                value="all"
+                                {% if selected_status == "all" %}selected{% endif %}
+                            >
+                                Wszystkie
+                            </option>
+
+                            <option
+                                value="active"
+                                {% if selected_status == "active" %}selected{% endif %}
+                            >
+                                Trwające
+                            </option>
+
+                            <option
+                                value="closed"
+                                {% if selected_status == "closed" %}selected{% endif %}
+                            >
+                                Zakończone
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <div class="catalog-field">
+
+                        <label for="catalog-sort">
+                            Sortuj według
+                        </label>
+
+                        <select
+                            name="sort"
+                            id="catalog-sort"
+                        >
+                            <option
+                                value="ending"
+                                {% if selected_sort == "ending" %}selected{% endif %}
+                            >
+                                Terminu zakończenia
+                            </option>
+
+                            <option
+                                value="price_asc"
+                                {% if selected_sort == "price_asc" %}selected{% endif %}
+                            >
+                                Ceny: rosnąco
+                            </option>
+
+                            <option
+                                value="price_desc"
+                                {% if selected_sort == "price_desc" %}selected{% endif %}
+                            >
+                                Ceny: malejąco
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="catalog-filter-button"
+                    >
+                        Filtruj
+                    </button>
+
+                    {% if selected_status != "all" or selected_sort != "ending" %}
+                        <a
+                            href="{% url 'auctions:list' %}"
+                            class="catalog-reset"
+                        >
+                            Wyczyść
+                        </a>
+                    {% endif %}
+
+                </form>
+
+                <span class="catalog-results">
+                    Znaleziono {{ auction_count }} aukcji
+                </span>
+
+            </div>
+
+            <!-- Auction cards -->
+
+            <div class="auction-grid">
+
+                {% for auction in auctions %}
+
+                    {% include "includes/auction_card.html" %}
+
+                {% empty %}
+
+                    <div class="empty-state">
+                        <h3>Brak aukcji</h3>
+
+                        <p>
+                            Żadna aukcja nie pasuje do wybranych filtrów.
+                        </p>
+
+                        <a href="{% url 'auctions:list' %}">
+                            Wyczyść filtry
+                        </a>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
         </div>
-    </main>
-</body>
-</html>
+
+    </section>
+
+{% endblock %}

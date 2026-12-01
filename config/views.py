@@ -1,48 +1,46 @@
-from django.db.models import Max
-from django.shortcuts import render
-from django.utils import timezone
 
-from auctions.models import Auction
+from django.shortcuts import render
+
+from auctions.catalog import (
+    get_auction_catalog,
+    get_catalog_filters,
+)
+
+
+HOME_AUCTION_LIMIT = 6
 
 
 def home(request):
-    # Fetch auctions with their highest bids
-    auctions = Auction.objects.annotate(highest_bid=Max("bid__amount")).order_by(
-        "ends_at"
+    # Read filters from the request
+    status, sort = get_catalog_filters(request)
+
+    # Fetch auctions using the shared catalog logic
+    auctions = get_auction_catalog(
+        status=status,
+        sort=sort,
     )
 
-    now = timezone.now()
-    auction_items = []
+    # Count all matching auctions before limiting the homepage
+    auction_count = auctions.count()
 
-    for auction in auctions:
-        # Use the highest bid or the starting price
-        current_price = (
-            auction.highest_bid
-            if auction.highest_bid is not None
-            else auction.starting_price
-        )
-
-        # Check whether the auction is still active
-        is_active = not auction.closed and auction.ends_at > now
-
-        auction_items.append(
-            {
-                "id": auction.pk,
-                "title": auction.title,
-                "current_price": current_price,
-                "ends_at": auction.ends_at,
-                "is_active": is_active,
-            }
-        )
+    # Show a compact selection on the homepage
+    featured_auctions = auctions[:HOME_AUCTION_LIMIT]
 
     return render(
         request,
         "home.html",
         {
-            "auctions": auction_items,
+            "auctions": featured_auctions,
+            "auction_count": auction_count,
+            "selected_status": status,
+            "selected_sort": sort,
         },
     )
 
-# Display the privacy policy page
+
 def privacy_policy(request):
-    return render(request, "privacy_policy.html")
+    # Display the privacy policy page
+    return render(
+        request,
+        "privacy_policy.html",
+    )

@@ -1,12 +1,15 @@
+from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import ValidationError
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
+from django.http import HttpResponseForbidden
+from django.urls import reverse
 
 from .forms import BidForm
 from .models import Auction, Bid
 from .services import place_bid
-
+from .catalog import get_auction_catalog, get_catalog_filters
 
 @require_http_methods(["GET", "POST"])
 def auction_detail_and_bid(request, auction_id):
@@ -18,6 +21,15 @@ def auction_detail_and_bid(request, auction_id):
 
     # handle POST request
     if request.method == "POST":
+        if bidding_blocked:
+            return HttpResponseForbidden("Licytacja została zakończona.")
+
+        if not request.user.is_authenticated:
+            return redirect_to_login(
+                request.get_full_path(),
+                login_url=reverse("account_login"),
+            )
+
         form = BidForm(request.POST)
         if form.is_valid():
             try:
@@ -66,12 +78,20 @@ def auction_detail_and_bid(request, auction_id):
 
 def auction_list(request):
 
-    active_auction_list = Auction.objects.filter(
-        closed=False, ends_at__gt=timezone.now()
-    ).order_by("ends_at")
+    status, sort = get_catalog_filters(request)
+
+    auctions = get_auction_catalog(
+        status=status,
+        sort=sort,
+    )
 
     return render(
         request,
         "auctions/auction_list.html",
-        {"active_auction_list": active_auction_list},
+        {
+            "auctions": auctions,
+            "auction_count": auctions.count(),
+            "selected_status": status,
+            "selected_sort": sort,
+        },
     )

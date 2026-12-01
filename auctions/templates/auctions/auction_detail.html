@@ -1,93 +1,138 @@
+{% extends "base.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}
+    {{ auction.title }} | Krakowski Bal
+{% endblock %}
 
-    <title>{{ auction.title }}</title>
+{% block extra_css %}
+    <link
+        rel="stylesheet"
+        href="{% static 'auctions/auction_detail.css' %}"
+    >
+{% endblock %}
 
-    <link rel="stylesheet"
-          href="{% static 'auctions/auction_detail.css' %}">
-</head>
+{% block content %}
 
-<body>
-    <main class="container">
+    <div class="container auction-detail-page">
 
         <!-- Navigation -->
-        <nav class="navigation">
+
+        <nav class="navigation" aria-label="Ścieżka nawigacji">
+
             <a href="{% url 'auctions:list' %}">
                 ← Wszystkie aukcje
             </a>
+
         </nav>
 
         <div class="auction-layout">
 
             <!-- Photo gallery -->
-            <section class="gallery">
+
+            <section class="gallery" aria-label="Zdjęcia przedmiotu">
 
                 <div class="main-image">
+
                     {% with photo=auction.main_photo %}
+
                         {% if photo %}
-                            <img src="{{ photo.image.url }}"
-                                 alt="{{ auction.title }}">
+                            <a
+                                href="{{ photo.image.url }}"
+                                class="gallery-photo-link"
+                                aria-label="Powiększ główne zdjęcie przedmiotu"
+                            >
+                                <img
+                                    src="{{ photo.image.url }}"
+                                    alt="{{ auction.title }}"
+                                >
+                            </a>
                         {% else %}
                             <div class="photo-placeholder">
                                 Brak zdjęcia
                             </div>
                         {% endif %}
+
                     {% endwith %}
+
                 </div>
 
                 <div class="additional-images">
+
                     {% for photo in auction.auctionphoto_set.all %}
+
                         {% if not photo.is_main %}
-                            <a href="{{ photo.image.url }}"
-                               target="_blank"
-                               rel="noopener noreferrer">
-                                <img src="{{ photo.image.url }}"
-                                     alt="{{ auction.title }}"
-                                     loading="lazy">
+
+                            <a
+                                href="{{ photo.image.url }}"
+                                class="gallery-photo-link"
+                                aria-label="Powiększ dodatkowe zdjęcie przedmiotu"
+                            >
+                                <img
+                                    src="{{ photo.image.url }}"
+                                    alt="{{ auction.title }} — dodatkowe zdjęcie"
+                                    loading="lazy"
+                                >
                             </a>
+
                         {% endif %}
+
                     {% endfor %}
+
                 </div>
 
             </section>
 
             <!-- Auction information -->
+
             <section class="auction-info">
 
                 {% if bidding_blocked %}
-                    <span class="status closed">
+                    <span class="detail-status detail-status-closed">
                         Aukcja zakończona
                     </span>
                 {% else %}
-                    <span class="status active">
-                        Aukcja aktywna
+                    <span class="detail-status detail-status-active">
+                        Aukcja trwa
                     </span>
                 {% endif %}
 
                 <h1>{{ auction.title }}</h1>
 
+                <!-- Current price -->
+
                 <div class="price-section">
-                    <p class="price-label">Aktualna cena</p>
-                    <p class="current-price">
-                        {{ current_price }} zł
+
+                    <p class="price-label">
+                        {% if bidding_blocked %}
+                            Cena końcowa
+                        {% else %}
+                            Aktualna cena
+                        {% endif %}
                     </p>
+
+                    <p class="current-price">
+                        {{ current_price|floatformat:2 }} zł
+                    </p>
+
                 </div>
+
+                <!-- Auction parameters -->
 
                 <div class="auction-parameters">
 
                     <div class="parameter">
                         <span>Cena wywoławcza</span>
-                        <strong>{{ auction.starting_price }} zł</strong>
+                        <strong>
+                            {{ auction.starting_price|floatformat:2 }} zł
+                        </strong>
                     </div>
 
                     <div class="parameter">
                         <span>Minimalne postąpienie</span>
-                        <strong>{{ auction.minimum_increment }} zł</strong>
+                        <strong>
+                            {{ auction.minimum_increment|floatformat:0 }} zł
+                        </strong>
                     </div>
 
                     <div class="parameter">
@@ -100,6 +145,7 @@
                 </div>
 
                 <!-- Bidding -->
+
                 <div class="bidding-section">
 
                     {% if bidding_blocked %}
@@ -109,18 +155,39 @@
                             Nie można już składać ofert.
                         </div>
 
+                    {% elif not user.is_authenticated %}
+
+                        <h2>Złóż ofertę</h2>
+
+                        <p class="login-message">
+                            Aby wziąć udział w licytacji,
+                            zaloguj się na swoje konto.
+                        </p>
+
+                        <a
+                            href="{% url 'account_login' %}?next={{ request.path|urlencode }}"
+                            class="bid-button bid-login-link"
+                        >
+                            Zaloguj się, aby licytować
+                        </a>
+
                     {% else %}
 
                         <h2>Złóż ofertę</h2>
 
                         <form method="post">
+
                             {% csrf_token %}
 
                             {{ form.as_p }}
 
-                            <button type="submit" class="bid-button">
+                            <button
+                                type="submit"
+                                class="bid-button"
+                            >
                                 Licytuj
                             </button>
+
                         </form>
 
                     {% endif %}
@@ -128,26 +195,179 @@
                 </div>
 
             </section>
+
         </div>
 
         <!-- Bidding history -->
+
         <section class="bid-history">
 
             <h2>Historia licytacji</h2>
 
             {% for bid in bids %}
+
                 <div class="bid-row">
-                    <span>{{ bid.user.public_bidder_name }}</span>
-                    <strong>{{ bid.amount }} zł</strong>
+
+                    <span>
+                        {{ bid.user.public_bidder_name }}
+                    </span>
+
+                    <strong>
+                        {{ bid.amount|floatformat:2 }} zł
+                    </strong>
+
                 </div>
+
             {% empty %}
+
                 <p class="empty-history">
                     Nikt jeszcze nie złożył oferty.
                 </p>
+
             {% endfor %}
 
         </section>
 
-    </main>
-</body>
-</html>
+    </div>
+
+    <!-- Fullscreen photo gallery -->
+
+    <dialog
+        id="gallery-lightbox"
+        class="gallery-lightbox"
+        aria-label="Powiększone zdjęcie przedmiotu"
+    >
+        <div class="lightbox-content">
+
+            <button
+                type="button"
+                class="lightbox-close"
+                aria-label="Zamknij galerię"
+            >
+                &times;
+            </button>
+
+            <button
+                type="button"
+                class="lightbox-arrow lightbox-prev"
+                aria-label="Poprzednie zdjęcie"
+            >
+                &#8249;
+            </button>
+
+            <img
+                id="lightbox-image"
+                src=""
+                alt=""
+            >
+
+            <button
+                type="button"
+                class="lightbox-arrow lightbox-next"
+                aria-label="Następne zdjęcie"
+            >
+                &#8250;
+            </button>
+
+            <div
+                id="lightbox-counter"
+                class="lightbox-counter"
+                aria-live="polite"
+            ></div>
+
+        </div>
+    </dialog>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const photoLinks = Array.from(
+                document.querySelectorAll(".gallery-photo-link")
+            );
+
+            const lightbox = document.getElementById("gallery-lightbox");
+            const lightboxImage = document.getElementById("lightbox-image");
+            const lightboxCounter = document.getElementById("lightbox-counter");
+            const closeButton = document.querySelector(".lightbox-close");
+            const prevButton = document.querySelector(".lightbox-prev");
+            const nextButton = document.querySelector(".lightbox-next");
+
+            let currentIndex = 0;
+
+            if (!photoLinks.length || !lightbox || !lightbox.showModal) {
+                return;
+            }
+
+            // Display the selected photograph
+            function showPhoto(index) {
+                currentIndex = (
+                    index + photoLinks.length
+                ) % photoLinks.length;
+
+                const selectedLink = photoLinks[currentIndex];
+                const selectedImage = selectedLink.querySelector("img");
+
+                lightboxImage.src = selectedLink.href;
+                lightboxImage.alt = selectedImage
+                    ? selectedImage.alt
+                    : "Zdjęcie przedmiotu";
+
+                lightboxCounter.textContent =
+                    `${currentIndex + 1} / ${photoLinks.length}`;
+
+                const hasMultiplePhotos = photoLinks.length > 1;
+
+                prevButton.hidden = !hasMultiplePhotos;
+                nextButton.hidden = !hasMultiplePhotos;
+            }
+
+            // Open the gallery on the clicked photograph
+            photoLinks.forEach((link, index) => {
+                link.addEventListener("click", (event) => {
+                    event.preventDefault();
+
+                    showPhoto(index);
+                    lightbox.showModal();
+                });
+            });
+
+            // Close the gallery
+            closeButton.addEventListener("click", () => {
+                lightbox.close();
+            });
+
+            // Navigate between photographs
+            prevButton.addEventListener("click", () => {
+                showPhoto(currentIndex - 1);
+            });
+
+            nextButton.addEventListener("click", () => {
+                showPhoto(currentIndex + 1);
+            });
+
+            // Close when clicking outside the photograph
+            lightbox.addEventListener("click", (event) => {
+                if (event.target === lightbox) {
+                    lightbox.close();
+                }
+            });
+
+            // Support keyboard navigation
+            document.addEventListener("keydown", (event) => {
+                if (!lightbox.open) {
+                    return;
+                }
+
+                if (event.key === "ArrowLeft") {
+                    event.preventDefault();
+                    showPhoto(currentIndex - 1);
+                }
+
+                if (event.key === "ArrowRight") {
+                    event.preventDefault();
+                    showPhoto(currentIndex + 1);
+                }
+            });
+        });
+    </script>
+
+{% endblock %}

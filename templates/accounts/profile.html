@@ -1,33 +1,16 @@
 
+{% extends "base.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+{% block title %}
+    Moje konto | Krakowski Bal
+{% endblock %}
 
-    <title>Moje konto | Krakowski Bal</title>
-
-    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% block extra_css %}
     <link rel="stylesheet" href="{% static 'css/profile.css' %}">
-</head>
+{% endblock %}
 
-
-
-<body>
-
-<header class="site-header">
-    <div class="container header-inner">
-        <a href="{% url 'home' %}" class="profile-brand">
-            KRAKOWSKI BAL
-        </a>
-
-        <a href="{% url 'home' %}" class="back-link">
-            ← Wróć do aukcji
-        </a>
-    </div>
-</header>
+{% block content %}
 
 <main class="profile-main">
     <div class="profile-container">
@@ -116,7 +99,7 @@
                 <span aria-hidden="true">↗</span>
             </a>
         </section>
-        
+
         <section class="profile-card">
             <div class="profile-section-header">
                 <h2>Wybierz jak wyświetlasz się podczas aukcji</h2>
@@ -190,7 +173,7 @@
                 <span aria-hidden="true">↗</span>
             </a>
         </section>
-        
+
         <section class="profile-card delete-account">
             <div class="profile-section-header">
                 <h2>Usunięcie konta</h2>
@@ -280,5 +263,4 @@
     });
 </script>
 
-</body>
-</html>
+{% endblock %}

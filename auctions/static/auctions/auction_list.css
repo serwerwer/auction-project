@@ -1,127 +1,71 @@
 
-* {
-    box-sizing: border-box;
+/* Auction catalog page */
+
+.catalog-page {
+    padding: 44px 0 100px;
+    background: var(--background);
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f7f7f7;
-    color: #222;
-}
+/* Breadcrumb navigation */
 
-.container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 40px 24px;
-}
-
-.page-header {
-    margin-bottom: 36px;
-}
-
-.page-header h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-.page-header p {
-    color: #666;
-}
-
-/* Grid of auction cards */
-
-.auction-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 24px;
-}
-
-/* Individual auction card */
-
-.auction-card {
-    display: block;
-    background: white;
-    border: 1px solid #e8e8e8;
-    border-radius: 12px;
-    overflow: hidden;
-    text-decoration: none;
-    color: inherit;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.auction-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-}
-
-.auction-card:focus-visible {
-    outline: 3px solid #4169e1;
-    outline-offset: 3px;
-}
-
-/* Auction image */
-
-.auction-image img,
-.photo-placeholder {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-}
-
-.auction-image img {
-    display: block;
-    object-fit: cover;
-}
-
-.photo-placeholder {
-    display: grid;
-    place-items: center;
-    background: #eaeaea;
-    color: #777;
-}
-
-/* Auction information */
-
-.auction-details {
-    padding: 18px;
-}
-
-.auction-details h2 {
-    font-size: 17px;
-    margin: 0 0 18px;
-}
-
-.price-label {
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 48px;
+    color: var(--muted);
     font-size: 12px;
-    color: #777;
-    margin-bottom: 4px;
 }
 
-.price {
-    font-size: 20px;
-    font-weight: bold;
-    margin: 0 0 16px;
+.breadcrumbs a {
+    color: var(--wine);
 }
 
-.deadline {
-    font-size: 13px;
-    color: #666;
-    margin-bottom: 0;
+.breadcrumbs a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
-/* Mobile layout */
+/* Catalog introduction */
+
+.catalog-header {
+    margin-bottom: 44px;
+}
+
+.catalog-header h1 {
+    margin: 18px 0 22px;
+    font-size: clamp(38px, 5vw, 60px);
+}
+
+.catalog-header p {
+    max-width: 650px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+/* Responsive layout */
 
 @media (max-width: 600px) {
-    .container {
-        padding: 24px 12px;
+    .catalog-page {
+        padding: 28px 0 72px;
     }
 
-    .auction-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+    .breadcrumbs {
+        margin-bottom: 36px;
     }
 
-    .auction-details {
-        padding: 12px;
+    .catalog-header {
+        margin-bottom: 32px;
+    }
+
+    .catalog-header h1 {
+        font-size: 40px;
+    }
+
+    .catalog-header p {
+        font-size: 14px;
     }
 }
