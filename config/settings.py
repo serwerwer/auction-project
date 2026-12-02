@@ -160,11 +160,43 @@ STATIC_ROOT = BASE_DIR / "staticfiles"  # defines destination for collectstatic 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
-    },
-}
+# MAILERS = {
+#    "default": {
+#        "BACKEND": "django.core.mail.backends.console.EmailBackend",
+#    },
+# }
+
+# Email configuration for local and deployed environments
+
+EMAIL_MODE = os.getenv("EMAIL_MODE", "console")
+
+if EMAIL_MODE == "smtp":
+    # Send real emails via SMTP on Render
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": os.environ["SMTP_HOST"],
+                "port": int(os.getenv("SMTP_PORT", "587")),
+                "username": os.environ["SMTP_USER"],
+                "password": os.environ["SMTP_PASSWORD"],
+                "use_tls": True,
+                "timeout": 15,
+            },
+        },
+    }
+
+    DEFAULT_FROM_EMAIL = os.environ["DEFAULT_FROM_EMAIL"]
+
+else:
+    # In local development, display emails in the terminal
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.console.EmailBackend",
+        },
+    }
+
+    DEFAULT_FROM_EMAIL = "Krakowski Bal <local@example.com>"
 
 # Storing media (e.g. auction images)
 
