@@ -1,8 +1,11 @@
+from decimal import Decimal
+
 from django import forms
 
 
 class BidForm(forms.Form):
     amount = forms.DecimalField(
-        max_digits=9,
-        decimal_places=2,
+        max_digits=7, decimal_places=2, max_value=Decimal("50000.00")
     )
+
+    accept_payment = forms.BooleanField(required=True)
