@@ -20,7 +20,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
-from config.views import home, privacy_policy
+from config.views import home, privacy_policy, serve_auction_photo
 
 urlpatterns = [
     path("", home, name="home"),
@@ -41,3 +41,11 @@ if settings.DEBUG:
         settings.MEDIA_URL,
         document_root=settings.MEDIA_ROOT,
     )
+# This configures serving photos on production
+else:
+    urlpatterns += [
+        path(
+            "media/auction_photos/<str:filename>",
+            serve_auction_photo,
+        ),
+    ]
