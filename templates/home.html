@@ -85,7 +85,36 @@
 
             <div class="catalog-toolbar">
 
-                <form method="get" class="catalog-filter">
+                <!-- Mobile filter toggle -->
+
+                <button
+                    type="button"
+                    class="catalog-filter-toggle"
+                    aria-expanded="false"
+                    aria-controls="home-filter-form"
+                >
+                    <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                        <path d="M8 3v6M16 9v6M10 15v6"/>
+                    </svg>
+
+                    <span>Filtry i sortowanie</span>
+                </button>
+
+                <form
+                    method="get"
+                    class="catalog-filter"
+                    id="home-filter-form"
+                >
 
                     <div class="catalog-field">
                         <label for="home-status">
@@ -217,5 +246,53 @@
         </div>
 
     </section>
+
+    <script>
+        (() => {
+            const toolbar =
+                document.querySelector(".catalog-toolbar");
+
+            const toggle =
+                toolbar.querySelector(".catalog-filter-toggle");
+
+            const status =
+                document.getElementById("home-status");
+
+            const sort =
+                document.getElementById("home-sort");
+
+            toolbar.classList.add("filters-enhanced");
+
+            // Check whether any filters are currently applied
+
+            const filtersActive =
+                status.value !== "all" ||
+                sort.value !== "ending";
+
+            // Open or close the mobile filter panel
+
+            function setFilters(open) {
+                toolbar.classList.toggle("filters-open", open);
+
+                toggle.setAttribute(
+                    "aria-expanded",
+                    String(open)
+                );
+            }
+
+            // Keep the filters visible when they are applied
+
+            setFilters(filtersActive);
+
+            // Toggle filters when clicking the button
+
+            toggle.addEventListener("click", () => {
+                const isOpen =
+                    toggle.getAttribute("aria-expanded") === "true";
+
+                setFilters(!isOpen);
+            });
+        })();
+    </script>
 
 {% endblock %}

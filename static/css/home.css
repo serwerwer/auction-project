@@ -16,8 +16,7 @@
     position: absolute;
     inset: 0;
     z-index: -2;
-
-    background-image: url("../img/hero-bal.webp");
+    background-image: url("../img/bal.jpg");
     background-size: cover;
     background-position: center 45%;
     background-repeat: no-repeat;
@@ -60,6 +59,7 @@
 
 .intro-content {
     max-width: 760px;
+    container-type: inline-size;
 }
 
 .intro-accent {
@@ -83,19 +83,28 @@
 
 .intro h1 {
     margin: 24px 0 25px;
-
     font-family: Georgia, serif;
-    font-size: clamp(44px, 5.2vw, 72px);
+    font-size: clamp(24px, 5.2vw, 72px);
+    font-size: min(72px, 9.2cqi);
     font-weight: 400;
-    line-height: 1.08;
+    line-height: 1.12;
     letter-spacing: -0.045em;
     color: var(--ink);
+    white-space: nowrap;
+}
+
+.intro h1 br {
+    display: initial;
+}
+
+.intro h1 span {
+    display: block;
+    white-space: nowrap;
 }
 
 .intro p {
     max-width: 490px;
     margin: 0;
-
     color: #474148;
     font-size: 18px;
     line-height: 1.7;
@@ -107,17 +116,14 @@
     display: inline-flex;
     align-items: center;
     gap: 18px;
-
+    min-height: 44px;
     margin-top: 35px;
     padding-bottom: 10px;
-
     border-bottom: 2px solid var(--wine);
-
     color: var(--wine);
     font-size: 16px;
     font-weight: 700;
     text-decoration: none;
-
     transition:
         color 0.2s ease,
         gap 0.2s ease;
@@ -140,7 +146,7 @@
     transform: translateY(4px);
 }
 
-/* Existing auction section */
+/* Auction section */
 
 .auction-section {
     position: relative;
@@ -176,7 +182,7 @@
     line-height: 1.75;
 }
 
-/* Existing catalog footer */
+/* Catalog footer */
 
 .home-catalog-footer {
     display: flex;
@@ -195,14 +201,15 @@
 
 /* Tablet */
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
+
     .intro {
-        min-height: 520px;
+        min-height: 500px;
     }
 
     .intro-inner {
-        padding-top: 65px;
-        padding-bottom: 100px;
+        padding-top: 60px;
+        padding-bottom: 90px;
     }
 
     .intro-overlay {
@@ -221,13 +228,27 @@
                 rgba(248, 246, 247, 0.2) 100%
             );
     }
+
+    .intro h1 {
+        font-size: clamp(32px, 7vw, 60px);
+        font-size: min(60px, 9.2cqi);
+    }
+
+    .intro p {
+        font-size: 17px;
+    }
+
+    .auction-section {
+        padding: 40px 0 80px;
+    }
 }
 
 /* Mobile */
 
-@media (max-width: 600px) {
+@media (max-width: 599px) {
+
     .intro {
-        min-height: 540px;
+        min-height: 440px;
         align-items: flex-start;
     }
 
@@ -239,17 +260,17 @@
         background:
             linear-gradient(
                 to bottom,
-                rgba(248, 246, 247, 0.96) 0%,
-                rgba(248, 246, 247, 0.91) 37%,
-                rgba(248, 246, 247, 0.58) 65%,
-                rgba(255, 255, 255, 0.94) 93%,
+                rgba(248, 246, 247, 0.98) 0%,
+                rgba(248, 246, 247, 0.94) 35%,
+                rgba(248, 246, 247, 0.62) 65%,
+                rgba(255, 255, 255, 0.94) 94%,
                 #ffffff 100%
             );
     }
 
     .intro-inner {
-        padding-top: 48px;
-        padding-bottom: 105px;
+        padding-top: 40px;
+        padding-bottom: 90px;
     }
 
     .intro-content {
@@ -257,9 +278,9 @@
     }
 
     .intro-accent {
-        width: 52px;
+        width: 46px;
         height: 4px;
-        margin-bottom: 28px;
+        margin-bottom: 24px;
     }
 
     .intro .eyebrow {
@@ -268,46 +289,53 @@
     }
 
     .intro h1 {
-        margin: 20px 0 23px;
-        font-size: clamp(39px, 9.5vw, 54px);
-        line-height: 1.12;
-    }
-
-    .intro h1 br {
-        display: none;
+        margin: 20px 0 22px;
+        font-size: clamp(24px, 8vw, 48px);
+        font-size: min(48px, 9.2cqi);
+        line-height: 1.15;
+        white-space: nowrap;
     }
 
     .intro p {
-        max-width: 350px;
+        max-width: 360px;
         font-size: 15px;
         line-height: 1.7;
     }
 
     .intro-link {
-        margin-top: 30px;
+        margin-top: 24px;
         font-size: 14px;
     }
 
     .auction-section {
-        padding: 38px 0 72px;
+        padding: 28px 0 56px;
     }
 
     .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 10px;
     }
 
     .section-heading h2 {
-        font-size: 34px;
+        font-size: clamp(28px, 7vw, 36px);
+    }
+
+    .auction-count {
+        padding-bottom: 3px;
+        font-size: 12px;
     }
 
     .section-description {
-        margin-top: 16px;
+        margin: 14px 0 24px;
         font-size: 14px;
     }
 
     .home-catalog-footer {
-        margin-top: 36px;
+        margin-top: 30px;
+    }
+
+    .home-catalog-footer .secondary-link {
+        width: 100%;
     }
 }

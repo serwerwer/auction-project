@@ -117,33 +117,7 @@
 
                 </div>
 
-                <!-- Auction parameters -->
-
-                <div class="auction-parameters">
-
-                    <div class="parameter">
-                        <span>Cena wywoławcza</span>
-                        <strong>
-                            {{ auction.starting_price|floatformat:2 }} zł
-                        </strong>
-                    </div>
-
-                    <div class="parameter">
-                        <span>Minimalne postąpienie</span>
-                        <strong>
-                            {{ auction.minimum_increment|floatformat:0 }} zł
-                        </strong>
-                    </div>
-
-                    <div class="parameter">
-                        <span>Koniec aukcji</span>
-                        <strong>
-                            {{ auction.ends_at|date:"d.m.Y, H:i" }}
-                        </strong>
-                    </div>
-
-                </div>
-
+        
                 <!-- Bidding -->
 
                 <div class="bidding-section">
@@ -158,6 +132,14 @@
                     {% elif not user.is_authenticated %}
 
                         <h2>Złóż ofertę</h2>
+
+                        <div class="minimum-bid">
+                            <span>Minimalna kwota kolejnej oferty</span>
+
+                            <strong>
+                                {{ minimum_bid|floatformat:2 }} zł
+                            </strong>
+                        </div>
 
                         <p class="login-message">
                             Aby wziąć udział w licytacji,
@@ -175,6 +157,14 @@
 
                         <h2>Złóż ofertę</h2>
 
+                         <div class="minimum-bid">
+                            <span>Minimalna kwota kolejnej oferty</span>
+
+                            <strong>
+                                {{ minimum_bid|floatformat:2 }} zł
+                            </strong>
+                        </div>
+                        
                         <form method="post" id = "bid-form">
 
                             {% csrf_token %}
@@ -253,6 +243,34 @@
                         </dialog>
 
                     {% endif %}
+
+                </div>
+
+                
+                <!-- Auction parameters -->
+
+                <div class="auction-parameters">
+
+                    <div class="parameter">
+                        <span>Cena wywoławcza</span>
+                        <strong>
+                            {{ auction.starting_price|floatformat:2 }} zł
+                        </strong>
+                    </div>
+
+                    <div class="parameter">
+                        <span>Minimalne postąpienie</span>
+                        <strong>
+                            {{ auction.minimum_increment|floatformat:0 }} zł
+                        </strong>
+                    </div>
+
+                    <div class="parameter">
+                        <span>Koniec aukcji</span>
+                        <strong>
+                            {{ auction.ends_at|date:"d.m.Y, H:i" }}
+                        </strong>
+                    </div>
 
                 </div>
 

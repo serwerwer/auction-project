@@ -82,6 +82,7 @@ def auction_detail_and_bid(request, auction_id):
             "current_price": current_price,
             "minimum_increment": minimum_increment,
             "bidding_blocked": bidding_blocked,
+            "minimum_bid": minimum_bid,
         },
     )
 
