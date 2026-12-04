@@ -117,6 +117,74 @@
 
                 </div>
 
+        
+                <!-- Bidding -->
+
+                <div class="bidding-section">
+
+                    {% if bidding_blocked %}
+
+                        <div class="closed-message">
+                            Licytacja została zakończona.
+                            Nie można już składać ofert.
+                        </div>
+
+                    {% elif not user.is_authenticated %}
+
+                        <h2>Złóż ofertę</h2>
+
+                        <div class="minimum-bid">
+                            <span>Minimalna kwota kolejnej oferty</span>
+
+                            <strong>
+                                {{ minimum_acceptable_bid|floatformat:2 }} zł
+                            </strong>
+                        </div>
+
+                        <p class="login-message">
+                            Aby wziąć udział w licytacji,
+                            zaloguj się na swoje konto.
+                        </p>
+
+                        <a
+                            href="{% url 'account_login' %}?next={{ request.path|urlencode }}"
+                            class="bid-button bid-login-link"
+                        >
+                            Zaloguj się, aby licytować
+                        </a>
+
+                    {% else %}
+
+                        <h2>Złóż ofertę</h2>
+
+                         <div class="minimum-bid">
+                            <span>Minimalna kwota kolejnej oferty</span>
+
+                            <strong>
+                                {{ minimum_acceptable_bid|floatformat:2 }} zł
+                            </strong>
+                        </div>
+                        
+                        <form method="post">
+
+                            {% csrf_token %}
+
+                            {{ form.as_p }}
+
+                            <button
+                                type="submit"
+                                class="bid-button"
+                            >
+                                Licytuj
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+                
                 <!-- Auction parameters -->
 
                 <div class="auction-parameters">
@@ -141,56 +209,6 @@
                             {{ auction.ends_at|date:"d.m.Y, H:i" }}
                         </strong>
                     </div>
-
-                </div>
-
-                <!-- Bidding -->
-
-                <div class="bidding-section">
-
-                    {% if bidding_blocked %}
-
-                        <div class="closed-message">
-                            Licytacja została zakończona.
-                            Nie można już składać ofert.
-                        </div>
-
-                    {% elif not user.is_authenticated %}
-
-                        <h2>Złóż ofertę</h2>
-
-                        <p class="login-message">
-                            Aby wziąć udział w licytacji,
-                            zaloguj się na swoje konto.
-                        </p>
-
-                        <a
-                            href="{% url 'account_login' %}?next={{ request.path|urlencode }}"
-                            class="bid-button bid-login-link"
-                        >
-                            Zaloguj się, aby licytować
-                        </a>
-
-                    {% else %}
-
-                        <h2>Złóż ofertę</h2>
-
-                        <form method="post">
-
-                            {% csrf_token %}
-
-                            {{ form.as_p }}
-
-                            <button
-                                type="submit"
-                                class="bid-button"
-                            >
-                                Licytuj
-                            </button>
-
-                        </form>
-
-                    {% endif %}
 
                 </div>
 

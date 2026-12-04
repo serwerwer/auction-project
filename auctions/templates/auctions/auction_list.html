@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 {% load static %}
 
@@ -19,8 +18,6 @@
 
         <div class="container">
 
-            <!-- Breadcrumb -->
-
             <nav class="breadcrumbs" aria-label="Ścieżka nawigacji">
                 <a href="{% url 'home' %}">
                     Strona główna
@@ -32,8 +29,6 @@
                     Wszystkie aukcje
                 </span>
             </nav>
-
-            <!-- Page heading -->
 
             <header class="catalog-header">
 
@@ -52,11 +47,36 @@
 
             </header>
 
-            <!-- Catalog filters -->
-
             <div class="catalog-toolbar">
 
-                <form method="get" class="catalog-filter">
+                <button
+                    type="button"
+                    class="catalog-filter-toggle"
+                    aria-expanded="false"
+                    aria-controls="catalog-filter-form"
+                >
+                    <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                        <path d="M8 3v6M16 9v6M10 15v6"/>
+                    </svg>
+
+                    <span>Filtry i sortowanie</span>
+                </button>
+
+                <form
+                    method="get"
+                    class="catalog-filter"
+                    id="catalog-filter-form"
+                >
 
                     <div class="catalog-field">
 
@@ -130,7 +150,7 @@
                         type="submit"
                         class="catalog-filter-button"
                     >
-                        Filtruj
+                        Zastosuj filtry
                     </button>
 
                     {% if selected_status != "all" or selected_sort != "ending" %}
@@ -138,7 +158,7 @@
                             href="{% url 'auctions:list' %}"
                             class="catalog-reset"
                         >
-                            Wyczyść
+                            Wyczyść filtry
                         </a>
                     {% endif %}
 
@@ -150,8 +170,6 @@
 
             </div>
 
-            <!-- Auction cards -->
-
             <div class="auction-grid">
 
                 {% for auction in auctions %}
@@ -161,15 +179,18 @@
                 {% empty %}
 
                     <div class="empty-state">
+
                         <h3>Brak aukcji</h3>
 
                         <p>
-                            Żadna aukcja nie pasuje do wybranych filtrów.
+                            Żadna aukcja nie pasuje
+                            do wybranych filtrów.
                         </p>
 
                         <a href="{% url 'auctions:list' %}">
                             Wyczyść filtry
                         </a>
+
                     </div>
 
                 {% endfor %}
@@ -179,5 +200,45 @@
         </div>
 
     </section>
+
+    <script>
+        (() => {
+            const toolbar =
+                document.querySelector(".catalog-toolbar");
+
+            const toggle =
+                toolbar.querySelector(".catalog-filter-toggle");
+
+            const status =
+                document.getElementById("catalog-status");
+
+            const sort =
+                document.getElementById("catalog-sort");
+
+            toolbar.classList.add("filters-enhanced");
+
+            const filtersActive =
+                status.value !== "all" ||
+                sort.value !== "ending";
+
+            function setFilters(open) {
+                toolbar.classList.toggle("filters-open", open);
+
+                toggle.setAttribute(
+                    "aria-expanded",
+                    String(open)
+                );
+            }
+
+            setFilters(filtersActive);
+
+            toggle.addEventListener("click", () => {
+                const isOpen =
+                    toggle.getAttribute("aria-expanded") === "true";
+
+                setFilters(!isOpen);
+            });
+        })();
+    </script>
 
 {% endblock %}
