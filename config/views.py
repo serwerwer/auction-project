@@ -1,4 +1,8 @@
+from django.conf import settings
+from django.http import FileResponse, Http404
 from django.shortcuts import render
+from django.utils._os import safe_join
+from django.views.decorators.http import require_safe
 
 from auctions.catalog import (
     get_auction_catalog,
@@ -42,3 +46,13 @@ def privacy_policy(request):
         request,
         "privacy_policy.html",
     )
+
+
+@require_safe
+def serve_auction_photo(request, filename):
+    photo_path = safe_join(settings.MEDIA_ROOT, "auction_photos", filename)
+
+    try:
+        return FileResponse(open(photo_path, "rb"))
+    except (FileNotFoundError, IsADirectoryError):
+        raise Http404()

@@ -62,11 +62,14 @@ def auction_detail_and_bid(request, auction_id):
     )
     minimum_increment = auction.minimum_increment
 
-    # Calculate the minimum acceptable bid
     if highest_bid is None:
-        minimum_acceptable_bid = auction.starting_price
+        minimum_bid = auction.starting_price
     else:
-        minimum_acceptable_bid = highest_bid.amount + auction.minimum_increment
+        minimum_bid = highest_bid.amount + minimum_increment
+
+    # Set the minimum acceptable bid for frontend validation
+    # The effect: this will prevent the pop-up to show when the submitted value is to small
+    form.fields["amount"].widget.attrs["min"] = minimum_bid
 
     # render the HTML response
     return render(
@@ -79,7 +82,7 @@ def auction_detail_and_bid(request, auction_id):
             "current_price": current_price,
             "minimum_increment": minimum_increment,
             "bidding_blocked": bidding_blocked,
-            "minimum_acceptable_bid": minimum_acceptable_bid,
+            "minimum_bid": minimum_bid,
         },
     )
 

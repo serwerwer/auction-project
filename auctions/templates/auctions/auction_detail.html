@@ -137,7 +137,7 @@
                             <span>Minimalna kwota kolejnej oferty</span>
 
                             <strong>
-                                {{ minimum_acceptable_bid|floatformat:2 }} zł
+                                {{ minimum_bid|floatformat:2 }} zł
                             </strong>
                         </div>
 
@@ -161,15 +161,23 @@
                             <span>Minimalna kwota kolejnej oferty</span>
 
                             <strong>
-                                {{ minimum_acceptable_bid|floatformat:2 }} zł
+                                {{ minimum_bid|floatformat:2 }} zł
                             </strong>
                         </div>
                         
-                        <form method="post">
+                        <form method="post" id = "bid-form">
 
                             {% csrf_token %}
 
-                            {{ form.as_p }}
+                            {{ form.non_field_errors }}
+
+                            <p>
+                                {{ form.amount.label_tag }}
+                                {{ form.amount }}
+                                {{ form.amount.errors }}
+                            </p>
+
+                            {{ form.accept_payment.errors }}
 
                             <button
                                 type="submit"
@@ -179,6 +187,60 @@
                             </button>
 
                         </form>
+
+                        <dialog id="bid-dialog" aria-labelledby="bid-dialog-title">
+
+                            <div class="bid-dialog-accent"></div>
+
+                            <span class="eyebrow">
+                                Krakowski Bal · Licytacja
+                            </span>
+
+                            <h2 id="bid-dialog-title" class="display-heading">
+                                Potwierdzenie oferty
+                            </h2>
+
+                            <p class="bid-dialog-description">
+                                Czy na pewno chcesz złożyć ofertę w wysokości:
+                            </p>
+
+                            <div class="bid-dialog-amount">
+                                <strong id="confirmed-amount"></strong>
+                            </div>
+
+                            <label class="bid-dialog-consent">
+                                <input
+                                    type="checkbox"
+                                    id="accept-payment"
+                                    name="accept_payment"
+                                    form="bid-form"
+                                >
+                                <span>
+                                    Przyjmuję do wiadomości, że złożona oferta nie może
+                                    zostać wycofana, a w przypadku wygrania licytacji
+                                    zobowiązuję się do przekazania darowizny
+                                    w wysokości złożonej oferty.
+                                </span>
+                            </label>
+
+                            <div class="bid-dialog-actions">
+
+                                <button type="button" id="cancel-bid">
+                                    Anuluj
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="confirm-bid"
+                                    class="bid-button"
+                                    disabled
+                                >
+                                    Potwierdzam ofertę
+                                </button>
+
+                            </div>
+
+                        </dialog>
 
                     {% endif %}
 
@@ -383,6 +445,55 @@
                 if (event.key === "ArrowRight") {
                     event.preventDefault();
                     showPhoto(currentIndex + 1);
+                }
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("bid-form");
+            const dialog = document.getElementById("bid-dialog");
+
+            if (!form || !dialog) {
+                return;
+            }
+
+            const amountInput = document.getElementById("id_amount");
+            const confirmedAmount = document.getElementById("confirmed-amount");
+            const paymentCheckbox = document.getElementById("accept-payment");
+            const cancelButton = document.getElementById("cancel-bid");
+            const confirmButton = document.getElementById("confirm-bid");
+
+            // Open the confirmation dialog
+            form.addEventListener("submit", (event) => {
+                event.preventDefault();
+
+                confirmedAmount.textContent = new Intl.NumberFormat("pl-PL", {
+                    style: "currency",
+                    currency: "PLN"
+                }).format(Number(amountInput.value));
+
+                paymentCheckbox.checked = false;
+                confirmButton.disabled = true;
+
+                dialog.showModal();
+            });
+
+            // Enable confirmation when the checkbox is checked
+            paymentCheckbox.addEventListener("change", () => {
+                confirmButton.disabled = !paymentCheckbox.checked;
+            });
+
+            // Cancel the bid
+            cancelButton.addEventListener("click", () => {
+                dialog.close();
+            });
+
+            // Submit the confirmed bid
+            confirmButton.addEventListener("click", () => {
+                if (paymentCheckbox.checked && form.reportValidity()) {
+                    form.submit();
                 }
             });
         });
