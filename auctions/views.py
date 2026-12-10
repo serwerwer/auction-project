@@ -6,7 +6,6 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
-from .catalog import get_auction_catalog, get_catalog_filters
 from .forms import BidForm
 from .models import Auction, Bid
 from .services import place_bid
@@ -70,6 +69,8 @@ def auction_detail_and_bid(request, auction_id):
     # Set the minimum acceptable bid for frontend validation
     # The effect: this will prevent the pop-up to show when the submitted value is to small
     form.fields["amount"].widget.attrs["min"] = minimum_bid
+    form.fields["amount"].widget.attrs["placeholder"] = "Wpisz kwotę"
+    form.fields["amount"].widget.attrs["aria-label"] = "Kwota oferty"
 
     # render the HTML response
     return render(
@@ -83,26 +84,5 @@ def auction_detail_and_bid(request, auction_id):
             "minimum_increment": minimum_increment,
             "bidding_blocked": bidding_blocked,
             "minimum_bid": minimum_bid,
-        },
-    )
-
-
-def auction_list(request):
-
-    status, sort = get_catalog_filters(request)
-
-    auctions = get_auction_catalog(
-        status=status,
-        sort=sort,
-    )
-
-    return render(
-        request,
-        "auctions/auction_list.html",
-        {
-            "auctions": auctions,
-            "auction_count": auctions.count(),
-            "selected_status": status,
-            "selected_sort": sort,
         },
     )

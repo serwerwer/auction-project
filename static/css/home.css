@@ -169,9 +169,11 @@
 }
 
 .auction-count {
-    padding-bottom: 7px;
+    margin: 20px 0 16px;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
 }
 
 .section-description {

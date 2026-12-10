@@ -20,7 +20,7 @@
 
         <nav class="navigation" aria-label="Ścieżka nawigacji">
 
-            <a href="{% url 'auctions:list' %}">
+            <a href="{% url 'home' %}#auctions">
                 ← Wszystkie aukcje
             </a>
 
@@ -89,15 +89,23 @@
 
                 {% if bidding_blocked %}
                     <span class="detail-status detail-status-closed">
-                        Aukcja zakończona
+                        Aukcja zakończyła się{% if auction.closed_at %} {{ auction.closed_at|date:"d.m.Y" }}, godz. {{ auction.closed_at|date:"H:i" }}{% elif not auction.closed %} {{ auction.ends_at|date:"d.m.Y" }}, godz. {{ auction.ends_at|date:"H:i" }}{% endif %}
                     </span>
                 {% else %}
                     <span class="detail-status detail-status-active">
-                        Aukcja trwa
+                        Aukcja trwa do {{ auction.ends_at|date:"d.m.Y" }}, godz. {{ auction.ends_at|date:"H:i" }}
                     </span>
                 {% endif %}
 
                 <h1>{{ auction.title }}</h1>
+
+                <!-- Auction description -->
+
+                {% if auction.description %}
+                    <div class="auction-description">
+                        {{ auction.description|linebreaksbr }}
+                    </div>
+                {% endif %}
 
                 <!-- Current price -->
 
@@ -117,7 +125,7 @@
 
                 </div>
 
-        
+
                 <!-- Bidding -->
 
                 <div class="bidding-section">
@@ -133,13 +141,10 @@
 
                         <h2>Złóż ofertę</h2>
 
-                        <div class="minimum-bid">
-                            <span>Minimalna kwota kolejnej oferty</span>
 
-                            <strong>
-                                {{ minimum_bid|floatformat:2 }} zł
-                            </strong>
-                        </div>
+                        <p class="minimum-bid">
+                            Minimalna kwota kolejnej oferty: <strong>{{ minimum_bid|floatformat:2 }} zł</strong>
+                        </p>
 
                         <p class="login-message">
                             Aby wziąć udział w licytacji,
@@ -157,25 +162,25 @@
 
                         <h2>Złóż ofertę</h2>
 
-                         <div class="minimum-bid">
-                            <span>Minimalna kwota kolejnej oferty</span>
 
-                            <strong>
-                                {{ minimum_bid|floatformat:2 }} zł
-                            </strong>
-                        </div>
-                        
                         <form method="post" id = "bid-form">
 
                             {% csrf_token %}
 
                             {{ form.non_field_errors }}
 
-                            <p>
-                                {{ form.amount.label_tag }}
+                            <div class="bid-field">
+
                                 {{ form.amount }}
+
+                                <small class="minimum-bid-hint">
+                                    Minimalna kwota kolejnej oferty:
+                                    <strong>{{ minimum_bid|floatformat:2 }} zł</strong>
+                                </small>
+
                                 {{ form.amount.errors }}
-                            </p>
+
+                            </div>
 
                             {{ form.accept_payment.errors }}
 
@@ -246,33 +251,6 @@
 
                 </div>
 
-                
-                <!-- Auction parameters -->
-
-                <div class="auction-parameters">
-
-                    <div class="parameter">
-                        <span>Cena wywoławcza</span>
-                        <strong>
-                            {{ auction.starting_price|floatformat:2 }} zł
-                        </strong>
-                    </div>
-
-                    <div class="parameter">
-                        <span>Minimalne postąpienie</span>
-                        <strong>
-                            {{ auction.minimum_increment|floatformat:0 }} zł
-                        </strong>
-                    </div>
-
-                    <div class="parameter">
-                        <span>Koniec aukcji</span>
-                        <strong>
-                            {{ auction.ends_at|date:"d.m.Y, H:i" }}
-                        </strong>
-                    </div>
-
-                </div>
 
             </section>
 

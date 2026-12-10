@@ -37,8 +37,7 @@
                 </h1>
 
                 <p>
-                    Licytuj i wspieraj Fundację L'Arche
-                    oraz Fundację Szkoła bez Barier.
+                    Licytuj i wspieraj Fundację L'Arche.
                 </p>
 
                 <a href="#auctions" class="intro-link">
@@ -52,7 +51,7 @@
 
     </section>
 
-    <!-- Featured auction catalog -->
+    <!-- Auctions catalog -->
 
     <section class="auction-section" id="auctions">
 
@@ -69,10 +68,6 @@
                         Przedmioty aukcyjne
                     </h2>
                 </div>
-
-                <span class="auction-count">
-                    {{ auction_count }} aukcji
-                </span>
 
             </div>
 
@@ -112,6 +107,7 @@
 
                 <form
                     method="get"
+                    action="{% url 'home' %}#auctions"
                     class="catalog-filter"
                     id="home-filter-form"
                 >
@@ -195,12 +191,13 @@
 
                 </form>
 
-                <span class="catalog-results">
-                    Wyświetlamy maksymalnie 6 aukcji
-                </span>
-
             </div>
 
+            <p class="auction-count">
+                Liczba wszystkich aukcji: {{ auction_count }}
+            </p>
+
+            
             <!-- Auction cards -->
 
             <div class="auction-grid">
@@ -226,23 +223,7 @@
                 {% endfor %}
 
             </div>
-
-            <div class="home-catalog-footer">
-
-                <p>
-                    Chcesz zobaczyć więcej przedmiotów?
-                </p>
-
-                <a
-                    href="{% url 'auctions:list' %}?status={{ selected_status }}&amp;sort={{ selected_sort }}"
-                    class="secondary-link"
-                >
-                    Zobacz wszystkie aukcje
-                    <span aria-hidden="true">↗</span>
-                </a>
-
-            </div>
-
+            
         </div>
 
     </section>

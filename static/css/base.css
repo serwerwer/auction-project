@@ -1,4 +1,4 @@
-/* Global design tokens */
+/* Global design */
 
 :root {
     --ink: #221f20;
@@ -100,7 +100,7 @@ img {
 }
 
 .header-inner {
-    min-height: 104px;
+    min-height: 116px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -116,16 +116,16 @@ img {
 
 .brand img {
     display: block;
-    height: 80px;
+    height: 96px;
     width: auto;
-    max-width: 120px;
+    max-width: 160px;
     object-fit: contain;
 }
 
 .brand-text {
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: 0.17em;
+    letter-spacing: 0.12em;
     line-height: 1.5;
 }
 
@@ -179,9 +179,22 @@ img {
 
 .tablet-auctions-link {
     display: none;
-    color: var(--wine);
+    color: #ffffff;
     font-size: 13px;
     font-weight: 600;
+    padding: 10px 18px;
+    border: 1px solid var(--wine);
+    border-radius: 6px;
+    background: var(--wine);
+    white-space: nowrap;
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.tablet-auctions-link:hover {
+    background: transparent;
+    color: var(--wine);
 }
 
 /* Hamburger */
@@ -325,7 +338,7 @@ img {
     }
 
     .header-inner {
-        min-height: 84px;
+        min-height: 100px;
         gap: 20px;
         flex-wrap: wrap;
     }
@@ -335,7 +348,12 @@ img {
     }
 
     .brand img {
-        height: 64px;
+        height: 80px;
+        max-width: 140px;
+    }
+
+    .brand-text {
+        font-size: 13px;
     }
 
     .menu-enabled .header-actions {
@@ -375,6 +393,13 @@ img {
         font-size: 15px;
     }
 
+    .user-nav .nav-auctions {
+        justify-content: center;
+        text-align: center;
+        color: var(--wine);
+        font-weight: 600;
+    }
+
     .user-nav .nav-action {
         margin-top: 18px;
         min-height: 48px;
@@ -384,6 +409,7 @@ img {
     .menu-enabled .tablet-auctions-link {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         min-height: 44px;
     }
 
@@ -410,7 +436,7 @@ img {
     }
 
     .header-inner {
-        min-height: 72px;
+        min-height: 84px;
         gap: 12px;
     }
 
@@ -421,13 +447,13 @@ img {
     }
 
     .brand img {
-        height: 54px;
-        max-width: 88px;
+        height: 66px;
+        max-width: 110px;
     }
 
     .brand-text {
-        font-size: 9px;
-        letter-spacing: 0.12em;
+        font-size: 11px;
+        letter-spacing: 0.08em;
     }
 
     .menu-enabled .tablet-auctions-link {
@@ -511,5 +537,45 @@ img {
     .user-nav .nav-register {
         margin-top: 10px;
         min-height: 50px;
+    }
+}
+
+/* Tablet navigation dropdown */
+
+@media (min-width: 600px) and (max-width: 1023px) {
+
+    .menu-enabled .user-nav {
+        left: auto;
+        right: var(--page-gutter);
+        width: 240px;
+        margin-top: 8px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+    }
+
+    .menu-enabled .user-nav .nav-auctions {
+        display: none;
+    }
+
+    .user-nav .nav-action {
+        margin-top: 0;
+    }
+
+    .user-nav .nav-action + .nav-action {
+        margin-top: 10px;
+    }
+}
+
+/* Mobile navigation links */
+
+@media (max-width: 599px) {
+
+    .menu-enabled .user-nav .nav-auctions {
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        color: var(--wine);
+        font-weight: 600;
     }
 }
