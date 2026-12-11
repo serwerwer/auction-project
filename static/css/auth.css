@@ -416,3 +416,25 @@ a:hover {
     margin-top: 12px;
     font-size: 14px;
 }
+
+/* Password reset form */
+
+.password-reset-field {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.signup-field.password-reset-field label {
+    color: var(--auth-text);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.password-reset-submit {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    font-size: 14px;
+    font-weight: 600;
+}
