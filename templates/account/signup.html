@@ -21,6 +21,36 @@
                     {{ field.label_tag }}
                     {{ field }}
                     {{ field.errors }}
+                 
+                    {% if field.name == "last_name" %}
+                        <div class="personal-data-note">
+
+                            <svg
+                                class="personal-data-icon"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 11v5"/>
+                                <path d="M12 7h.01"/>
+                            </svg>
+
+                            <p>
+                                <strong>Podaj prawdziwe imię i nazwisko.</strong>
+                                Dane te są niezbędne do rozliczenia wygranych aukcji.
+                                Jeśli nie chcesz ujawniać swoich danych innym
+                                uczestnikom licytacji, możesz korzystać
+                                z pseudonimu.
+                            </p>
+
+                        </div>
+                    {% endif %}
                 </div>
             {% endif %}
         {% endfor %}

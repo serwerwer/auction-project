@@ -438,3 +438,33 @@ a:hover {
     font-size: 14px;
     font-weight: 600;
 }
+
+/* Personal data information */
+
+.personal-data-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 14px 0 0;
+    color: var(--auth-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.personal-data-note p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+.personal-data-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--auth-error);
+}
+
+.personal-data-note strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--auth-error);
+    font-weight: 600;
+}
