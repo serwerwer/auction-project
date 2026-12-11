@@ -1,0 +1,40 @@
+{% extends "account/base_entrance.html" %}
+{% load i18n %}
+{% load allauth %}
+
+{% block head_title %}
+    Potwierdź adres e-mail
+{% endblock head_title %}
+
+{% block content %}
+    {% element h1 %}
+        Potwierdź adres e-mail
+    {% endelement %}
+
+    {% element p %}
+        Wysłaliśmy do Ciebie wiadomość e-mail z linkiem weryfikacyjnym. 
+        Kliknij link, aby potwierdzić
+        swój adres e-mail i dokończyć rejestrację.
+    {% endelement %}
+
+    <div class="verification-help">
+
+        <p class="verification-help-title">
+            Nie widzisz wiadomości?
+        </p>
+
+        <p>
+            Sprawdź folder SPAM. Jeśli nie otrzymasz
+            wiadomości w ciągu kilku minut, skontaktuj się z nami:
+        </p>
+
+        <a
+            href="mailto:aukcje@krakowskibal.pl"
+            class="verification-contact"
+        >
+            aukcje@krakowskibal.pl
+        </a>
+
+    </div>
+
+{% endblock content %}

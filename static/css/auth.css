@@ -371,3 +371,48 @@ a:hover {
         padding: 16px;
     }
 }
+
+/* Email verification help */
+
+.verification-help {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--auth-border);
+    color: var(--auth-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.verification-help p {
+    margin: 0 0 12px;
+}
+
+.verification-help .verification-help-title {
+    color: var(--auth-text);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.verification-contact {
+    display: inline-block;
+    color: var(--auth-primary);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+.verification-contact:hover {
+    color: var(--auth-primary-hover);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Email confirmation page */
+
+.auth-card form[action*="confirm-email"] button[type="submit"] {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 12px;
+    font-size: 14px;
+}
