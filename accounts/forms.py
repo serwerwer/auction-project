@@ -6,21 +6,45 @@ from django.contrib.auth import get_user_model
 from django.utils import timezone
 from django.utils.html import format_html
 
+from .name_validation import validate_personal_name
+
 
 # Add terms, first and last name fields to user registration
 class CustomSignupForm(forms.Form):
     first_name = forms.CharField(
         label="Imię",
-        max_length=50,
+        min_length=2,
+        max_length=30,
         required=True,
         strip=True,
+        validators=[validate_personal_name],
     )
 
     last_name = forms.CharField(
         label="Nazwisko",
-        max_length=50,
+        min_length=2,
+        max_length=35,
         required=True,
         strip=True,
+        validators=[validate_personal_name],
+    )
+
+    # Allow users to choose a pseudonym during registration
+    pseudonym_choice = forms.ChoiceField(
+        choices=[
+            ("now", "Chcę wylosować pseudonim"),
+            ("later", "Wylosuję pseudonim później w panelu „Moje konto”"),
+        ],
+        widget=forms.RadioSelect,
+        initial="later",
+        required=False,
+    )
+
+    # Store the id of the currently drawn pseudonym
+    pseudonym_candidate = forms.IntegerField(
+        required=False,
+        min_value=1,
+        widget=forms.HiddenInput,
     )
 
     # Require acceptance of the auction terms
@@ -53,6 +77,20 @@ class CustomSignupForm(forms.Form):
             ]
         )
 
+        # Permanently assign the selected pseudonym
+        if self.cleaned_data.get("pseudonym_choice") == "now":
+            candidate = self.signup_pseudonym
+
+            candidate.assigned_to = user
+            candidate.accepted_at = timezone.now()
+            candidate.save(update_fields=["assigned_to", "accepted_at"])
+
+            # Use the pseudonym immediately after acceptance
+            user.use_pseudonym = True
+            user.save(update_fields=["use_pseudonym"])
+
+        request.session.pop("signup_pseudonym_candidate", None)
+
 
 # Use our custom User model
 User = get_user_model()
@@ -61,6 +99,26 @@ User = get_user_model()
 # Allow users to edit their first and last name
 # Email and pseudonym are managed separately
 class ProfileForm(forms.ModelForm):
+
+    # Apply the same rules as during registratioon
+    first_name = forms.CharField(
+        label="Imię",
+        min_length=2,
+        max_length=30,
+        required=True,
+        strip=True,
+        validators=[validate_personal_name],
+    )
+
+    last_name = forms.CharField(
+        label="Nazwisko",
+        min_length=2,
+        max_length=35,
+        required=True,
+        strip=True,
+        validators=[validate_personal_name],
+    )
+
     class Meta:
         model = User
         fields: ClassVar[list[str]] = ["first_name", "last_name"]

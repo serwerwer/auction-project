@@ -20,6 +20,7 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
+from accounts.views import AuctionSignupView
 from config.views import home, privacy_policy, serve_auction_photo
 
 urlpatterns = [
@@ -28,6 +29,11 @@ urlpatterns = [
     path(
         "auctions/", include("auctions.urls")
     ),  # the part of the URL after auctions/ should be handled by that module
+    path(
+        "accounts/signup/",
+        AuctionSignupView.as_view(),
+        name="auction_signup",
+    ),
     path("accounts/", include("allauth.urls")),
     path("accounts/", include("accounts.urls")),
     path("polityka-prywatnosci", privacy_policy, name="privacy_policy"),

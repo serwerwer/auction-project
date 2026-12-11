@@ -1,0 +1,1 @@
+Wysłaliśmy link weryfikacyjny na adres {{ email }}.

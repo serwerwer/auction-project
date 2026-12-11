@@ -371,3 +371,193 @@ a:hover {
         padding: 16px;
     }
 }
+
+/* Email verification help */
+
+.verification-help {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--auth-border);
+    color: var(--auth-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.verification-help p {
+    margin: 0 0 12px;
+}
+
+.verification-help .verification-help-title {
+    color: var(--auth-text);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.verification-contact {
+    display: inline-block;
+    color: var(--auth-primary);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+.verification-contact:hover {
+    color: var(--auth-primary-hover);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Email confirmation page */
+
+.auth-card form[action*="confirm-email"] button[type="submit"] {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* Password reset form */
+
+.password-reset-field {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.signup-field.password-reset-field label {
+    color: var(--auth-text);
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.password-reset-submit {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Personal data information */
+
+.personal-data-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 14px 0 0;
+    color: var(--auth-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.personal-data-note p {
+    margin: 0;
+    line-height: 1.7;
+}
+
+.personal-data-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--auth-error);
+}
+
+.personal-data-note strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--auth-error);
+    font-weight: 600;
+}
+
+/* Signup pseudonym selection */
+
+.signup-pseudonym {
+    margin: 32px 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--auth-border);
+}
+
+.signup-pseudonym h2 {
+    margin: 0 0 12px;
+    color: var(--auth-text);
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.signup-pseudonym-description {
+    margin: 0 0 20px;
+    color: var(--auth-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.signup-pseudonym-options {
+    margin-bottom: 20px;
+}
+
+.signup-pseudonym-options label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    color: var(--auth-text);
+    font-size: 14px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.signup-pseudonym-options input[type="radio"] {
+    flex-shrink: 0;
+    width: 17px;
+    height: 17px;
+    margin: 3px 0 0;
+    accent-color: var(--auth-primary);
+}
+
+/* Drawn pseudonym */
+
+.signup-pseudonym-name {
+    margin: 16px 0;
+    padding: 24px 16px;
+    background: var(--auth-surface);
+    border: 1px solid var(--auth-border);
+    border-radius: 10px;
+    color: var(--auth-primary);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* Pseudonym drawing button */
+
+.signup-pseudonym-draw {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    background: transparent;
+    border: 1px solid var(--auth-primary);
+    color: var(--auth-primary);
+    font-size: 14px;
+}
+
+.signup-pseudonym-draw:hover {
+    background: var(--auth-primary);
+    color: #ffffff;
+}
+
+.signup-pseudonym-draw:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Pseudonym information and errors */
+
+.signup-pseudonym-warning,
+.signup-pseudonym-error {
+    margin: 14px 0 0;
+    color: var(--auth-error);
+    font-size: 13px;
+    line-height: 1.7;
+}

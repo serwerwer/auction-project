@@ -159,6 +159,8 @@
     font: inherit;
     font-size: 13px;
     font-weight: 600;
+    width: 100%;
+    min-height: 48px;
     cursor: pointer;
     transition:
         background 0.2s ease,
@@ -807,4 +809,58 @@ body,
 .site-header .user-nav,
 .site-header .user-nav a {
     font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Personal name change warning */
+
+.profile-name-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 20px 0 26px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.profile-name-warning-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #b42330;
+}
+
+.profile-name-warning-content {
+    min-width: 0;
+}
+
+.profile-name-warning-content strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #b42330;
+    font-weight: 600;
+}
+
+.profile-name-warning-content p {
+    margin: 0;
+    color: var(--bal-muted);
+    line-height: 1.7;
+}
+
+.profile-name-warning-content a {
+    color: var(--bal-primary);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.profile-name-warning-content a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Disabled personal name fields */
+
+.profile-field input:disabled {
+    background: var(--bal-background);
+    color: var(--bal-muted);
+    cursor: not-allowed;
+    opacity: 1;
 }

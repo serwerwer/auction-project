@@ -7,8 +7,16 @@
 
 /* Navigation */
 
+/* Navigation */
+
 .navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-bottom: 30px;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 .navigation a {
@@ -16,7 +24,6 @@
     align-items: center;
     min-height: 44px;
     color: var(--wine);
-    font-size: 14px;
     font-weight: 600;
     text-decoration: none;
 }
@@ -24,6 +31,17 @@
 .navigation a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
+}
+
+.breadcrumb-separator {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.breadcrumb-current {
+    color: var(--muted);
+    font-weight: 400;
+    overflow-wrap: anywhere;
 }
 
 /* Main layout */
@@ -117,22 +135,14 @@
     overflow-wrap: anywhere;
 }
 
-.detail-status {
-    display: inline-block;
-    padding: 7px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-}
+/* Auction description */
 
-.detail-status-active {
-    background: var(--success-background);
-    color: var(--success);
-}
-
-.detail-status-closed {
-    background: #f0eeee;
-    color: #777071;
+.auction-description {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
 }
 
 /* Price */
@@ -372,6 +382,7 @@
 }
 
 .lightbox-close {
+    touch-action: manipulation;
     position: fixed;
     top: 20px;
     right: 24px;
@@ -397,6 +408,7 @@
 }
 
 .lightbox-arrow {
+    touch-action: manipulation;
     position: fixed;
     top: 50%;
     display: grid;
@@ -514,10 +526,8 @@
 
     .navigation {
         margin-bottom: 10px;
-    }
-
-    .navigation a {
         font-size: 13px;
+        gap: 8px;
     }
 
     .auction-layout {
@@ -633,181 +643,17 @@
 /* Minimum acceptable bid */
 
 .minimum-bid {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 24px;
-    padding: 16px;
-    border: 1px solid rgba(107, 45, 70, 0.15);
-    border-radius: 8px;
-    background: #f7f1f4;
-}
-
-.minimum-bid span {
+    display: block;
+    margin: 8px 0 16px;
     color: var(--muted);
     font-size: 13px;
+    font-weight: 400;
     line-height: 1.5;
 }
 
 .minimum-bid strong {
-    color: var(--wine);
-    font-size: 24px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-}
-    
-/* Bid confirmation dialog */
-
-#bid-dialog {
-    width: calc(100% - 32px);
-    max-width: 520px;
-    max-height: calc(100dvh - 32px);
-    margin: auto;
-    padding: 32px;
-    overflow-y: auto;
-
-    background: var(--surface);
-    color: var(--ink);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    box-shadow: 0 16px 60px rgba(34, 31, 32, 0.2);
-}
-
-#bid-dialog::backdrop {
-    background: rgba(34, 31, 32, 0.65);
-}
-
-/* Decorative accent and heading */
-
-.bid-dialog-accent {
-    width: 56px;
-    height: 4px;
-    margin-bottom: 24px;
-
-    background: linear-gradient(
-        90deg,
-        var(--red),
-        var(--wine)
-    );
-}
-
-#bid-dialog .eyebrow {
-    margin-bottom: 14px;
-}
-
-#bid-dialog h2 {
-    margin: 0 0 20px;
-    font-size: 32px;
-}
-
-/* Bid amount */
-
-.bid-dialog-description {
-    margin: 0 0 16px;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.6;
-}
-
-.bid-dialog-amount {
-    padding: 20px;
-    background: var(--background);
-    border-radius: var(--radius-sm);
-    text-align: center;
-}
-
-#confirmed-amount {
-    color: var(--wine);
-    font-size: 32px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    overflow-wrap: anywhere;
-}
-
-/* Payment confirmation checkbox */
-
-#bid-dialog .bid-dialog-consent {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    margin: 24px 0;
-
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.7;
-    cursor: pointer;
-}
-
-#bid-dialog input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    min-width: 18px;
-    margin: 3px 0 0;
-    padding: 0;
-    flex-shrink: 0;
-
-    accent-color: var(--wine);
-    cursor: pointer;
-}
-
-/* Dialog buttons */
-
-.bid-dialog-actions {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: 12px;
-
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-}
-
-#cancel-bid {
-    padding: 14px 16px;
-    border: 1px solid var(--wine);
-    border-radius: 6px;
-
-    background: transparent;
-    color: var(--wine);
-    font-size: 14px;
     font-weight: 600;
-
-    transition: background 0.2s ease;
-}
-
-#cancel-bid:hover {
-    background: var(--background);
-}
-
-#confirm-bid {
-    padding: 14px 16px;
-    font-size: 14px;
-}
-
-#confirm-bid:disabled {
-    opacity: 0.5;
-    background: var(--wine);
-    cursor: not-allowed;
-}
-
-/* Mobile dialog */
-
-@media (max-width: 480px) {
-    #bid-dialog {
-        padding: 24px;
-    }
-
-    #bid-dialog h2 {
-        font-size: 27px;
-    }
-
-    #confirmed-amount {
-        font-size: 28px;
-    }
-
-    .bid-dialog-actions {
-        grid-template-columns: 1fr;
-    }
+    font-variant-numeric: tabular-nums;
 }
 
 /* Bid confirmation dialog */
@@ -886,7 +732,7 @@
     gap: 12px;
     margin: 24px 0;
 
-    color: var(--ink);
+    color: #e41313;
     font-size: 14px;
     font-weight: 400;
     line-height: 1.7;
@@ -897,6 +743,7 @@
     width: 18px;
     height: 18px;
     min-width: 18px;
+    min-height: 18px;
     margin: 3px 0 0;
     padding: 0;
     flex-shrink: 0;
@@ -962,4 +809,54 @@
     .bid-dialog-actions {
         grid-template-columns: 1fr;
     }
+}
+
+/* Bidding section separation */
+
+.auction-info .bidding-section {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.auction-info .bidding-section h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+}
+
+/* Bid input field */
+
+.bid-field {
+    margin-bottom: 24px;
+}
+
+.bidding-section .bid-field input {
+    width: 100%;
+    min-height: 52px;
+    margin: 0;
+    padding: 14px 16px;
+    font-size: 16px;
+}
+
+/* Minimum acceptable bid */
+
+.minimum-bid-hint {
+    display: block;
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.minimum-bid-hint strong {
+    color: var(--ink);
+    font-size: inherit;
+    font-weight: 600;
+}
+
+/* Spacing between bid field and submit button */
+
+.bidding-section #bid-form > .bid-button {
+    margin-top: 24px;
 }

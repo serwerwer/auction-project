@@ -32,6 +32,12 @@ class User(AbstractUser):
     # Choose whether to show the pseudonym in public bid history
     use_pseudonym = models.BooleanField(default=False)
 
+    # Limit the number of personal name changes to 3
+    NAME_CHANGE_LIMIT: ClassVar[int] = 3
+
+    # Store the number of completed personal name changes
+    name_change_count = models.PositiveSmallIntegerField(default=0)
+
     # Store the date when the user accepted the terms
     # (this works as the is_accepted variable)
     terms_accepted_at = models.DateTimeField(
@@ -45,6 +51,11 @@ class User(AbstractUser):
         blank=True,
         default="",
     )
+
+    # Calculate how many personal name changes are still available
+    @property
+    def remaining_name_changes(self):
+        return max(0, self.NAME_CHANGE_LIMIT - self.name_change_count)
 
     # Display the email when representing a user as text
     def __str__(self):

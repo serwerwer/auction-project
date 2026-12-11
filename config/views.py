@@ -9,8 +9,6 @@ from auctions.catalog import (
     get_catalog_filters,
 )
 
-HOME_AUCTION_LIMIT = 6
-
 
 def home(request):
     # Read filters from the request
@@ -22,17 +20,14 @@ def home(request):
         sort=sort,
     )
 
-    # Count all matching auctions before limiting the homepage
+    # Count all matching auctions
     auction_count = auctions.count()
-
-    # Show a compact selection on the homepage
-    featured_auctions = auctions[:HOME_AUCTION_LIMIT]
 
     return render(
         request,
         "home.html",
         {
-            "auctions": featured_auctions,
+            "auctions": auctions,
             "auction_count": auction_count,
             "selected_status": status,
             "selected_sort": sort,

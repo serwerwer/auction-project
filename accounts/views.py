@@ -1,10 +1,13 @@
+from allauth.account.views import SignupView
 from django.contrib import messages
 from django.contrib.auth import get_user_model, logout
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.db.models.deletion import ProtectedError
+from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
+from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST
 
 from auctions.models import Bid
@@ -14,6 +17,107 @@ from .models import AccountDeletionRequest, Pseudonym
 
 # Get our custom User model
 User = get_user_model()
+
+
+# Allow users to draw a pseudonym before creating an account
+@require_POST
+@never_cache
+def draw_signup_pseudonym(request):
+
+    current_id = request.session.get("signup_pseudonym_candidate")
+
+    # Only draw pseudonyms that have never been accepted
+    available = Pseudonym.objects.filter(
+        assigned_to__isnull=True,
+        accepted_at__isnull=True,
+    )
+
+    # Prefer a different pseudonym when one is available
+    alternative = available.exclude(pk=current_id).order_by("?").first()
+    candidate = alternative or available.order_by("?").first()
+
+    if candidate is None:
+        request.session.pop("signup_pseudonym_candidate", None)
+
+        return JsonResponse(
+            {"error": "Brak wolnych pseudonimów."},
+            status=409,
+        )
+
+    # Drawing does not reserve the pseudonym
+    request.session["signup_pseudonym_candidate"] = candidate.pk
+
+    return JsonResponse(
+        {
+            "id": candidate.pk,
+            "name": candidate.name,
+        }
+    )
+
+
+# Extend the allauth signup view to handle pseudonym acceptance
+class AuctionSignupView(SignupView):
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        form = context["form"]
+
+        context["signup_pseudonym_name"] = ""
+
+        if form.is_bound:
+            candidate_id = form["pseudonym_candidate"].value()
+            session_id = self.request.session.get("signup_pseudonym_candidate")
+
+            if session_id is not None and str(session_id) == str(candidate_id):
+                candidate = Pseudonym.objects.filter(
+                    pk=session_id,
+                    assigned_to__isnull=True,
+                    accepted_at__isnull=True,
+                ).first()
+
+                if candidate is not None:
+                    context["signup_pseudonym_name"] = candidate.name
+
+        return context
+
+    def form_valid(self, form):
+
+        # Keep user creation and pseudonym acceptance in one transaction
+        with transaction.atomic():
+
+            if form.cleaned_data.get("pseudonym_choice") == "now":
+
+                candidate_id = form.cleaned_data.get("pseudonym_candidate")
+                session_id = self.request.session.get("signup_pseudonym_candidate")
+
+                if candidate_id is None or candidate_id != session_id:
+                    form.add_error(
+                        "pseudonym_choice",
+                        "Wylosuj pseudonim przed rejestracją.",
+                    )
+                    return self.form_invalid(form)
+
+                # Lock the candidate before creating the user account
+                candidate = (
+                    Pseudonym.objects.select_for_update()
+                    .filter(
+                        pk=candidate_id,
+                        assigned_to__isnull=True,
+                        accepted_at__isnull=True,
+                    )
+                    .first()
+                )
+
+                if candidate is None:
+                    form.add_error(
+                        "pseudonym_choice",
+                        "Pseudonim jest już niedostępny. Wylosuj kolejny.",
+                    )
+                    return self.form_invalid(form)
+
+                form.signup_pseudonym = candidate
+
+            return super().form_valid(form)
 
 
 # Allow logged-in users to draw and accept pseudonyms
@@ -171,14 +275,52 @@ def change_public_name(request):
 @require_http_methods(["GET", "POST"])
 def account_profile(request):
     if request.method == "POST":
-        form = ProfileForm(request.POST, instance=request.user)
+        with transaction.atomic():
 
-        if form.is_valid():
-            form.save()
-            messages.success(request, "Dane konta zostały zapisane.")
-            return redirect("account_profile")
+            # Lock the user to prevent simultaneous name changes
+            locked_user = User.objects.select_for_update().get(
+                pk=request.user.pk,
+            )
+
+            form = ProfileForm(request.POST, instance=locked_user)
+
+            if form.is_valid():
+
+                # Check whether the personal names have actually changed
+                if not form.has_changed():
+                    messages.info(request, "Nie wprowadzono żadnych zmian.")
+                    return redirect("account_profile")
+
+                # Prevent changes after reaching the name change limit
+                if locked_user.remaining_name_changes == 0:
+                    messages.error(
+                        request,
+                        "Limit zmian imienia i nazwiska został wykorzystany.",
+                    )
+                    return redirect("account_profile")
+
+                # Save the new names and increase the change counter
+                user = form.save(commit=False)
+                user.name_change_count += 1
+                user.save(
+                    update_fields=[
+                        "first_name",
+                        "last_name",
+                        "name_change_count",
+                    ]
+                )
+
+                messages.success(request, "Dane konta zostały zapisane.")
+                return redirect("account_profile")
     else:
         form = ProfileForm(instance=request.user)
+
+    remaining_name_changes = request.user.remaining_name_changes
+
+    # Disable personal name fields when the limit is reached
+    if remaining_name_changes == 0:
+        form.fields["first_name"].disabled = True
+        form.fields["last_name"].disabled = True
 
     pseudonym = Pseudonym.objects.filter(
         assigned_to=request.user,
@@ -188,7 +330,11 @@ def account_profile(request):
     return render(
         request,
         "accounts/profile.html",
-        {"form": form, "pseudonym": pseudonym},
+        {
+            "form": form,
+            "pseudonym": pseudonym,
+            "remaining_name_changes": remaining_name_changes,
+        },
     )
 
 

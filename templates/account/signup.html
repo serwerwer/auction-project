@@ -1,5 +1,6 @@
 {% extends "account/base_entrance.html" %}
 {% load i18n %}
+{% load static %}
 
 {% block head_title %}
     Rejestracja
@@ -16,14 +17,124 @@
         {% for field in form %}
             {% if field.is_hidden %}
                 {{ field }}
-            {% elif field.name != "terms_accepted" %}
+            {% elif field.name != "terms_accepted" and field.name != "pseudonym_choice" %}
                 <div class="signup-field">
                     {{ field.label_tag }}
                     {{ field }}
                     {{ field.errors }}
+                 
+                    {% if field.name == "last_name" %}
+                        <div class="personal-data-note">
+
+                            <svg
+                                class="personal-data-icon"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                aria-hidden="true"
+                            >
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 11v5"/>
+                                <path d="M12 7h.01"/>
+                            </svg>
+
+                            <p>
+                                <strong>Podaj prawdziwe imię i nazwisko.</strong>
+                                Dane te są niezbędne do rozliczenia wygranych aukcji.
+                                Jeśli nie chcesz ujawniać swoich danych innym
+                                uczestnikom licytacji, możesz korzystać
+                                z pseudonimu.
+                            </p>
+
+                        </div>
+                    {% endif %}
                 </div>
             {% endif %}
         {% endfor %}
+
+       
+        <!-- Optional auction pseudonym -->
+
+        <section
+            class="signup-pseudonym"
+            id="signup-pseudonym"
+            data-draw-url="{% url 'draw_signup_pseudonym' %}"
+        >
+
+            <h2>Twój pseudonim aukcyjny</h2>
+
+            <p class="signup-pseudonym-description">
+                Możesz licytować pod pseudonimem zamiast
+                swojego imienia i nazwiska.
+            </p>
+
+            <div class="signup-pseudonym-options">
+                {{ form.pseudonym_choice }}
+            </div>
+
+            {{ form.pseudonym_choice.errors }}
+            {{ form.pseudonym_candidate.errors }}
+
+            <div id="signup-pseudonym-panel" hidden>
+
+                <div
+                    class="signup-pseudonym-name"
+                    id="signup-pseudonym-name"
+                    aria-live="polite"
+                    {% if not signup_pseudonym_name %}hidden{% endif %}
+                >
+                    {{ signup_pseudonym_name }}
+                </div>
+
+                <button
+                    type="button"
+                    class="signup-pseudonym-draw"
+                    id="signup-pseudonym-draw"
+                >
+                    Wylosuj pseudonim
+                </button>
+
+                <p
+                    class="signup-pseudonym-error"
+                    id="signup-pseudonym-error"
+                    role="alert"
+                    hidden
+                ></p>
+
+                <div class="personal-data-note">
+
+                    <svg
+                        class="personal-data-icon"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 11v5"/>
+                        <path d="M12 7h.01"/>
+                    </svg>
+
+                    <p>
+                        <strong>Pseudonim zostanie przypisany na stałe.</strong>
+                        Po zakończeniu rejestracji nie będzie można go zmienić.
+                        Nadal możesz wybierać, czy podczas licytacji
+                        wyświetlasz pseudonim, czy imię i nazwisko.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
 
         <div class="signup-terms">
             <label for="{{ form.terms_accepted.id_for_label }}">
@@ -46,4 +157,7 @@
             Zarejestruj się
         </button>
     </form>
+
+    <script src="{% static 'js/signup-pseudonym.js' %}"></script>
+
 {% endblock content %}
