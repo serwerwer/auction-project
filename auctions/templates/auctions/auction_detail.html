@@ -21,9 +21,16 @@
         <nav class="navigation" aria-label="Ścieżka nawigacji">
 
             <a href="{% url 'home' %}#auctions">
-                ← Wszystkie aukcje
+                Wszystkie aukcje
             </a>
+            
+            <span class="breadcrumb-separator" aria-hidden="true">
+                /
+            </span>
 
+            <span class="breadcrumb-current" aria-current="page">
+                {{ auction.title }}
+            </span>
         </nav>
 
         <div class="auction-layout">

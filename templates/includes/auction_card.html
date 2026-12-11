@@ -27,14 +27,14 @@
 
     <div class="auction-card-content">
 
-        {% if auction.is_active %}
-            <span class="auction-status auction-status-active">
-                <span class="status-dot"></span>
-                Aukcja trwa
+       {% if not auction.is_active %}
+            <span class="detail-status detail-status-closed">
+            Aukcja zakończyła się{% if auction.closed_at %} {{ auction.closed_at|date:"d.m.Y" }}, godz. {{ auction.closed_at|date:"H:i" }}{% elif not auction.closed %} {{ auction.ends_at|date:"d.m.Y" }}, godz. {{ auction.ends_at|date:"H:i" }}{% endif %}
             </span>
+
         {% else %}
-            <span class="auction-status auction-status-closed">
-                Aukcja zakończona
+            <span class="detail-status detail-status-active">
+            Aukcja trwa do {{ auction.ends_at|date:"d.m.Y" }}, godz. {{ auction.ends_at|date:"H:i" }}
             </span>
         {% endif %}
 
@@ -54,22 +54,6 @@
             <strong>
                 {{ auction.current_price|floatformat:2 }} zł
             </strong>
-        </div>
-
-        <div class="auction-card-deadline">
-
-            <span>
-                {% if auction.is_active %}
-                    Zakończenie
-                {% else %}
-                    Zakończono
-                {% endif %}
-            </span>
-
-            <strong>
-                {{ auction.ends_at|date:"d.m.Y, H:i" }}
-            </strong>
-
         </div>
 
         <span class="auction-card-action">

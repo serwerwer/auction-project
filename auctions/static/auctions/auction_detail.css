@@ -7,8 +7,16 @@
 
 /* Navigation */
 
+/* Navigation */
+
 .navigation {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-bottom: 30px;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 .navigation a {
@@ -16,7 +24,6 @@
     align-items: center;
     min-height: 44px;
     color: var(--wine);
-    font-size: 14px;
     font-weight: 600;
     text-decoration: none;
 }
@@ -24,6 +31,17 @@
 .navigation a:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
+}
+
+.breadcrumb-separator {
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.breadcrumb-current {
+    color: var(--muted);
+    font-weight: 400;
+    overflow-wrap: anywhere;
 }
 
 /* Main layout */
@@ -115,24 +133,6 @@
     font-size: 30px;
     line-height: 1.3;
     overflow-wrap: anywhere;
-}
-
-.detail-status {
-    display: inline-block;
-    padding: 7px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.detail-status-active {
-    background: var(--success-background);
-    color: var(--success);
-}
-
-.detail-status-closed {
-    background: #f0eeee;
-    color: #777071;
 }
 
 /* Auction description */
@@ -526,10 +526,8 @@
 
     .navigation {
         margin-bottom: 10px;
-    }
-
-    .navigation a {
         font-size: 13px;
+        gap: 8px;
     }
 
     .auction-layout {
@@ -734,7 +732,7 @@
     gap: 12px;
     margin: 24px 0;
 
-    color: var(--ink);
+    color: #e41313;
     font-size: 14px;
     font-weight: 400;
     line-height: 1.7;

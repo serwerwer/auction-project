@@ -341,3 +341,13 @@
         width: 100%;
     }
 }
+
+/* Auction card status */
+
+.auction-card .detail-status {
+    align-self: flex-start;
+    width: fit-content;
+    margin-bottom: 12px;
+    font-size: 11px;
+    line-height: 1.5;
+}
