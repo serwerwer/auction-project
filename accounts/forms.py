@@ -5,7 +5,9 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.utils import timezone
 from django.utils.html import format_html
+
 from .name_validation import validate_personal_name
+
 
 # Add terms, first and last name fields to user registration
 class CustomSignupForm(forms.Form):
@@ -89,6 +91,7 @@ class CustomSignupForm(forms.Form):
 
         request.session.pop("signup_pseudonym_candidate", None)
 
+
 # Use our custom User model
 User = get_user_model()
 
@@ -106,7 +109,7 @@ class ProfileForm(forms.ModelForm):
         strip=True,
         validators=[validate_personal_name],
     )
-    
+
     last_name = forms.CharField(
         label="Nazwisko",
         min_length=2,
@@ -115,7 +118,7 @@ class ProfileForm(forms.ModelForm):
         strip=True,
         validators=[validate_personal_name],
     )
-    
+
     class Meta:
         model = User
         fields: ClassVar[list[str]] = ["first_name", "last_name"]

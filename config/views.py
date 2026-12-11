@@ -9,6 +9,7 @@ from auctions.catalog import (
     get_catalog_filters,
 )
 
+
 def home(request):
     # Read filters from the request
     status, sort = get_catalog_filters(request)

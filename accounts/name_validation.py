@@ -1,5 +1,7 @@
 import unicodedata
+
 from django.core.exceptions import ValidationError
+
 
 # Validate the format of first and last name
 def validate_personal_name(value):

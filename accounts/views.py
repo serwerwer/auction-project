@@ -1,22 +1,23 @@
+from allauth.account.views import SignupView
 from django.contrib import messages
 from django.contrib.auth import get_user_model, logout
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
 from django.db.models.deletion import ProtectedError
+from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
-from django.views.decorators.http import require_http_methods, require_POST
 from django.views.decorators.cache import never_cache
-from django.http import JsonResponse
+from django.views.decorators.http import require_http_methods, require_POST
+
 from auctions.models import Bid
 
 from .forms import ProfileForm
 from .models import AccountDeletionRequest, Pseudonym
 
-from allauth.account.views import SignupView
-
 # Get our custom User model
 User = get_user_model()
+
 
 # Allow users to draw a pseudonym before creating an account
 @require_POST
@@ -53,6 +54,7 @@ def draw_signup_pseudonym(request):
         }
     )
 
+
 # Extend the allauth signup view to handle pseudonym acceptance
 class AuctionSignupView(SignupView):
 
@@ -64,9 +66,7 @@ class AuctionSignupView(SignupView):
 
         if form.is_bound:
             candidate_id = form["pseudonym_candidate"].value()
-            session_id = self.request.session.get(
-                "signup_pseudonym_candidate"
-            )
+            session_id = self.request.session.get("signup_pseudonym_candidate")
 
             if session_id is not None and str(session_id) == str(candidate_id):
                 candidate = Pseudonym.objects.filter(
@@ -88,9 +88,7 @@ class AuctionSignupView(SignupView):
             if form.cleaned_data.get("pseudonym_choice") == "now":
 
                 candidate_id = form.cleaned_data.get("pseudonym_candidate")
-                session_id = self.request.session.get(
-                    "signup_pseudonym_candidate"
-                )
+                session_id = self.request.session.get("signup_pseudonym_candidate")
 
                 if candidate_id is None or candidate_id != session_id:
                     form.add_error(
@@ -120,6 +118,7 @@ class AuctionSignupView(SignupView):
                 form.signup_pseudonym = candidate
 
             return super().form_valid(form)
+
 
 # Allow logged-in users to draw and accept pseudonyms
 @login_required
@@ -270,6 +269,7 @@ def change_public_name(request):
     messages.success(request, "Widoczność została zmieniona.")
     return redirect("account_profile")
 
+
 # Display and update the user's account details
 @login_required
 @require_http_methods(["GET", "POST"])
@@ -336,6 +336,7 @@ def account_profile(request):
             "remaining_name_changes": remaining_name_changes,
         },
     )
+
 
 # Delete an account or record a deletion request
 @login_required

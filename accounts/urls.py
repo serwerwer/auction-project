@@ -6,8 +6,8 @@ from .views import (
     account_profile,
     change_public_name,
     delete_account,
-    pseudonym_settings,
     draw_signup_pseudonym,
+    pseudonym_settings,
 )
 
 urlpatterns = [
