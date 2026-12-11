@@ -5,22 +5,26 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.utils import timezone
 from django.utils.html import format_html
-
+from .name_validation import validate_personal_name
 
 # Add terms, first and last name fields to user registration
 class CustomSignupForm(forms.Form):
     first_name = forms.CharField(
         label="Imię",
-        max_length=50,
+        min_length=2,
+        max_length=30,
         required=True,
         strip=True,
+        validators=[validate_personal_name],
     )
 
     last_name = forms.CharField(
         label="Nazwisko",
-        max_length=50,
+        min_length=2,
+        max_length=35,
         required=True,
         strip=True,
+        validators=[validate_personal_name],
     )
 
     # Require acceptance of the auction terms
@@ -61,6 +65,26 @@ User = get_user_model()
 # Allow users to edit their first and last name
 # Email and pseudonym are managed separately
 class ProfileForm(forms.ModelForm):
+
+    # Apply the same rules as during registratioon
+    first_name = forms.CharField(
+        label="Imię",
+        min_length=2,
+        max_length=30,
+        required=True,
+        strip=True,
+        validators=[validate_personal_name],
+    )
+    
+    last_name = forms.CharField(
+        label="Nazwisko",
+        min_length=2,
+        max_length=35,
+        required=True,
+        strip=True,
+        validators=[validate_personal_name],
+    )
+    
     class Meta:
         model = User
         fields: ClassVar[list[str]] = ["first_name", "last_name"]
