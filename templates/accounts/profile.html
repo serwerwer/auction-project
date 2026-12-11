@@ -40,6 +40,8 @@
             <form method="post">
                 {% csrf_token %}
 
+                {{ form.non_field_errors }}
+
                 <div class="profile-fields">
                     <div class="profile-field">
                         <label for="{{ form.first_name.id_for_label }}">
@@ -58,9 +60,70 @@
                     </div>
                 </div>
 
-                <button type="submit" class="profile-save">
-                    Zapisz zmiany
-                </button>
+                <div class="profile-name-warning">
+
+                    <svg
+                        class="profile-name-warning-icon"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 11v5"/>
+                        <path d="M12 7h.01"/>
+                    </svg>
+
+                    <div class="profile-name-warning-content">
+
+                        {% if remaining_name_changes == 0 %}
+
+                            <strong>
+                                Limit zmian danych został wykorzystany.
+                            </strong>
+
+                            <p>
+                                Jeśli chcesz poprawić swoje dane,
+                                skontaktuj się z administratorem:
+                                <a href="mailto:aukcje@krakowskibal.pl">
+                                    aukcje@krakowskibal.pl
+                                </a>
+                            </p>
+
+                        {% else %}
+
+                            <strong>
+                                {% if remaining_name_changes == 1 %}
+                                    Uwaga! To Twoja ostatnia możliwa zmiana danych.
+                                {% else %}
+                                    Pozostała liczba zmian danych:
+                                    {{ remaining_name_changes }}
+                                {% endif %}
+                            </strong>
+
+                            <p>
+                                Przed zapisaniem upewnij się, że podane imię
+                                i nazwisko są prawdziwe i poprawne.
+                                Dane te są niezbędne do rozliczenia
+                                wygranych aukcji.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                {% if remaining_name_changes > 0 %}
+                    <button type="submit" class="profile-save">
+                        Zapisz zmiany
+                    </button>
+                {% endif %}
+
             </form>
         </section>
 

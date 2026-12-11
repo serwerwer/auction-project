@@ -27,6 +27,24 @@ class CustomSignupForm(forms.Form):
         validators=[validate_personal_name],
     )
 
+    # Allow users to choose a pseudonym during registration
+    pseudonym_choice = forms.ChoiceField(
+        choices=[
+            ("now", "Chcę wylosować pseudonim"),
+            ("later", "Wylosuję pseudonim później w panelu „Moje konto”"),
+        ],
+        widget=forms.RadioSelect,
+        initial="later",
+        required=False,
+    )
+
+    # Store the id of the currently drawn pseudonym
+    pseudonym_candidate = forms.IntegerField(
+        required=False,
+        min_value=1,
+        widget=forms.HiddenInput,
+    )
+
     # Require acceptance of the auction terms
     terms_accepted = forms.BooleanField(
         label="Akceptuję regulamin aukcji",
@@ -57,6 +75,19 @@ class CustomSignupForm(forms.Form):
             ]
         )
 
+        # Permanently assign the selected pseudonym
+        if self.cleaned_data.get("pseudonym_choice") == "now":
+            candidate = self.signup_pseudonym
+
+            candidate.assigned_to = user
+            candidate.accepted_at = timezone.now()
+            candidate.save(update_fields=["assigned_to", "accepted_at"])
+
+            # Use the pseudonym immediately after acceptance
+            user.use_pseudonym = True
+            user.save(update_fields=["use_pseudonym"])
+
+        request.session.pop("signup_pseudonym_candidate", None)
 
 # Use our custom User model
 User = get_user_model()

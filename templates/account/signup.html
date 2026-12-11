@@ -1,5 +1,6 @@
 {% extends "account/base_entrance.html" %}
 {% load i18n %}
+{% load static %}
 
 {% block head_title %}
     Rejestracja
@@ -16,7 +17,7 @@
         {% for field in form %}
             {% if field.is_hidden %}
                 {{ field }}
-            {% elif field.name != "terms_accepted" %}
+            {% elif field.name != "terms_accepted" and field.name != "pseudonym_choice" %}
                 <div class="signup-field">
                     {{ field.label_tag }}
                     {{ field }}
@@ -55,6 +56,65 @@
             {% endif %}
         {% endfor %}
 
+       
+        <!-- Optional auction pseudonym -->
+
+        <section
+            class="signup-pseudonym"
+            id="signup-pseudonym"
+            data-draw-url="{% url 'draw_signup_pseudonym' %}"
+        >
+
+            <h2>Twój pseudonim aukcyjny</h2>
+
+            <p class="signup-pseudonym-description">
+                Możesz licytować pod pseudonimem zamiast
+                swojego imienia i nazwiska.
+            </p>
+
+            <div class="signup-pseudonym-options">
+                {{ form.pseudonym_choice }}
+            </div>
+
+            {{ form.pseudonym_choice.errors }}
+            {{ form.pseudonym_candidate.errors }}
+
+            <div id="signup-pseudonym-panel" hidden>
+
+                <div
+                    class="signup-pseudonym-name"
+                    id="signup-pseudonym-name"
+                    aria-live="polite"
+                    {% if not signup_pseudonym_name %}hidden{% endif %}
+                >
+                    {{ signup_pseudonym_name }}
+                </div>
+
+                <button
+                    type="button"
+                    class="signup-pseudonym-draw"
+                    id="signup-pseudonym-draw"
+                >
+                    Wylosuj pseudonim
+                </button>
+
+                <p
+                    class="signup-pseudonym-error"
+                    id="signup-pseudonym-error"
+                    role="alert"
+                    hidden
+                ></p>
+
+                <p class="signup-pseudonym-warning">
+                    Po zakończeniu rejestracji pseudonim zostanie
+                    przypisany do Twojego konta na stałe.
+                    Podczas licytowania nadal będzie można wybierać między użyciem imienia i nazwiska lub pseudonimu.
+                </p>
+
+            </div>
+
+        </section>
+
         <div class="signup-terms">
             <label for="{{ form.terms_accepted.id_for_label }}">
                 {{ form.terms_accepted }}
@@ -76,4 +136,7 @@
             Zarejestruj się
         </button>
     </form>
+
+    <script src="{% static 'js/signup-pseudonym.js' %}"></script>
+
 {% endblock content %}

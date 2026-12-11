@@ -7,6 +7,7 @@ from .views import (
     change_public_name,
     delete_account,
     pseudonym_settings,
+    draw_signup_pseudonym,
 )
 
 urlpatterns = [
@@ -39,5 +40,10 @@ urlpatterns = [
         "public-name/",
         change_public_name,
         name="change_public_name",
+    ),
+    path(
+        "signup/draw-pseudonym/",
+        draw_signup_pseudonym,
+        name="draw_signup_pseudonym",
     ),
 ]
