@@ -37,6 +37,7 @@ def auction_detail_and_bid(request, auction_id):
                     auction_id=auction_id,
                     user=request.user,
                     amount=form.cleaned_data["amount"],
+                    public_name=form.cleaned_data["public_name"],
                 )
 
             except ValidationError as error:

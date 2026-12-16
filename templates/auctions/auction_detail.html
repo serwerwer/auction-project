@@ -8,7 +8,7 @@
 {% block extra_css %}
     <link
         rel="stylesheet"
-        href="{% static 'auctions/auction_detail.css' %}"
+        href="{% static 'css/auction_detail.css' %}"
     >
 {% endblock %}
 
@@ -199,60 +199,129 @@
                             </button>
 
                         </form>
-
                         <dialog id="bid-dialog" aria-labelledby="bid-dialog-title">
 
-                            <div class="bid-dialog-accent"></div>
+                        <h2 id="bid-dialog-title" class="display-heading">
+                            Potwierdzenie oferty
+                        </h2>
+                        <div class="bid-dialog-panels">
+                            <!-- Public name selection -->
 
-                            <span class="eyebrow">
-                                Krakowski Bal · Licytacja
-                            </span>
+                            <div class="profile-visibility-panel bid-public-name-panel">
 
-                            <h2 id="bid-dialog-title" class="display-heading">
-                                Potwierdzenie oferty
-                            </h2>
-
-                            <p class="bid-dialog-description">
-                                Czy na pewno chcesz złożyć ofertę w wysokości:
-                            </p>
-
-                            <div class="bid-dialog-amount">
-                                <strong id="confirmed-amount"></strong>
-                            </div>
-
-                            <label class="bid-dialog-consent">
-                                <input
-                                    type="checkbox"
-                                    id="accept-payment"
-                                    name="accept_payment"
-                                    form="bid-form"
-                                >
-                                <span>
-                                    Przyjmuję do wiadomości, że złożona oferta nie może
-                                    zostać wycofana, a w przypadku wygrania licytacji
-                                    zobowiązuję się do przekazania darowizny
-                                    w wysokości złożonej oferty.
+                                <span class="profile-data-label" id="bid-name-label">
+                                    Jak chcesz wyświetlać się w historii licytacji?
                                 </span>
-                            </label>
 
-                            <div class="bid-dialog-actions">
+                                <strong class="profile-visible-name real-name-preview">
+                                    {{ user.get_full_name|default:"Uczestnik" }}
+                                </strong>
 
-                                <button type="button" id="cancel-bid">
-                                    Anuluj
-                                </button>
+                                {% if user.auction_pseudonym.accepted_at %}
+                                    <strong class="profile-visible-name pseudonym-preview">
+                                        {{ user.auction_pseudonym.name }}
+                                    </strong>
+                                {% endif %}
 
-                                <button
-                                    type="button"
-                                    id="confirm-bid"
-                                    class="bid-button"
-                                    disabled
+                                <div
+                                    class="profile-visibility-options"
+                                    role="radiogroup"
+                                    aria-labelledby="bid-name-label"
                                 >
-                                    Potwierdzam ofertę
-                                </button>
+
+                                    <label>
+                                        <input
+                                            type="radio"
+                                            name="public_name"
+                                            value="real_name"
+                                            form="bid-form"
+                                            {% if not user.use_pseudonym or not user.auction_pseudonym.accepted_at %}
+                                                checked
+                                            {% endif %}
+                                        >
+                                        <span class="profile-visibility-button">
+                                            Imię i nazwisko
+                                        </span>
+                                    </label>
+
+                                    {% if user.auction_pseudonym.accepted_at %}
+                                        <label>
+                                            <input
+                                                type="radio"
+                                                name="public_name"
+                                                value="pseudonym"
+                                                form="bid-form"
+                                                {% if user.use_pseudonym %}
+                                                    checked
+                                                {% endif %}
+                                            >
+                                            <span class="profile-visibility-button">
+                                                Pseudonim
+                                            </span>
+                                        </label>
+                                    {% endif %}
+
+                                </div>
+
+                                <p class="profile-visibility-note">
+                                    Zmiana widoczności dotyczy również Twoich wcześniejszych
+                                    ofert we wszystkich aukcjach. Możesz w każdej chwili
+                                    zmienić sposób wyświetlania swojej nazwy w zakładce
+                                    „Moje konto”.
+                                </p>
 
                             </div>
 
-                        </dialog>
+                            <!-- Bid amount and payment confirmation -->
+
+                            <div class="bid-payment-panel">
+
+                                <div class="bid-dialog-amount">
+                                    <span class="bid-dialog-amount-label">
+                                        Kwota oferty
+                                    </span>
+
+                                    <strong id="confirmed-amount"></strong>
+                                </div>
+
+                                <label class="bid-dialog-consent">
+                                    <input
+                                        type="checkbox"
+                                        id="accept-payment"
+                                        name="accept_payment"
+                                        form="bid-form"
+                                    >
+                                    <span>
+                                        Przyjmuję do wiadomości, że złożona oferta nie może
+                                        zostać wycofana, a w przypadku wygrania licytacji
+                                        zobowiązuję się do przekazania darowizny
+                                        w wysokości złożonej oferty.
+                                    </span>
+                                </label>
+
+                            </div>
+                        </div>
+                        <!-- Dialog actions -->
+
+                        <div class="bid-dialog-actions">
+
+                            <button type="button" id="cancel-bid">
+                                Anuluj
+                            </button>
+
+                            <button
+                                type="button"
+                                id="confirm-bid"
+                                class="bid-button"
+                                disabled
+                            >
+                                Potwierdzam ofertę
+                            </button>
+
+                        </div>
+
+                    </dialog>
+                        
 
                     {% endif %}
 
@@ -462,6 +531,12 @@
                 paymentCheckbox.checked = false;
                 confirmButton.disabled = true;
 
+                // Restore the currently saved public name preference
+                dialog.querySelectorAll('input[name="public_name"]').forEach(
+                    (input) => {
+                        input.checked = input.defaultChecked;
+                    }
+                );
                 dialog.showModal();
             });
 

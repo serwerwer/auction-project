@@ -9,3 +9,10 @@ class BidForm(forms.Form):
     )
 
     accept_payment = forms.BooleanField(required=True)
+    public_name = forms.ChoiceField(
+        choices=[
+            ("real_name", "Imię i nazwisko"),
+            ("pseudonym", "Pseudonim"),
+        ],
+        required=True,
+    )

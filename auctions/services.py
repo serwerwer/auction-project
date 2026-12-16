@@ -3,10 +3,11 @@ from django.db import transaction
 from django.utils import timezone
 
 from .models import Auction, Bid
+from accounts.models import Pseudonym
 
 
 @transaction.atomic
-def place_bid(auction_id, user, amount):
+def place_bid(auction_id, user, amount, public_name=None):
 
     # don't accept bids from unlogged users
     if user is None or not user.is_authenticated:
@@ -46,5 +47,26 @@ def place_bid(auction_id, user, amount):
 
     # save new bid to the database
     new_bid.save()
+
+    # update the pseudonim if needed
+    if public_name is not None:
+
+        if public_name not in ("real_name", "pseudonym"):
+            raise ValidationError("Nieprawidłowy wybór widoczności.")
+
+        if public_name == "pseudonym":
+            has_pseudonym = Pseudonym.objects.filter(
+                assigned_to=user,
+                accepted_at__isnull=False,
+            ).exists()
+
+            if not has_pseudonym:
+                raise ValidationError("Nie masz zaakceptowanego pseudonimu.")
+
+            user.use_pseudonym = True
+        else:
+            user.use_pseudonym = False
+
+        user.save(update_fields=["use_pseudonym"])
 
     return new_bid

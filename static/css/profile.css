@@ -221,13 +221,6 @@
     border-radius: 10px;
 }
 
-.profile-data-label {
-    display: block;
-    margin-bottom: 9px;
-    color: var(--bal-soft-text);
-    font-size: 12px;
-}
-
 .profile-pseudonym strong {
     display: block;
     margin-bottom: 18px;
@@ -652,109 +645,6 @@ dialog.delete-modal::backdrop {
 
     .delete-modal-actions button {
         font-size: 12px;
-    }
-}
-
-/* Public name settings */
-
-.profile-visibility-panel {
-    margin-bottom: 20px;
-    padding: 24px;
-    background: var(--bal-surface);
-    border: 1px solid var(--bal-border);
-    border-radius: 10px;
-}
-
-.profile-visible-name {
-    display: block;
-    margin-top: 8px;
-    color: var(--bal-ink);
-    font-size: 23px;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-}
-
-.profile-visibility-settings {
-    margin-top: 24px;
-    padding-top: 22px;
-    border-top: 1px solid var(--bal-border);
-}
-
-.profile-visibility-settings h3 {
-    margin: 0 0 16px;
-    color: var(--bal-ink);
-    font-size: 15px;
-    font-weight: 600;
-}
-
-.profile-visibility-options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.profile-visibility-options form {
-    margin: 0;
-}
-
-.profile-visibility-button {
-    min-height: 46px;
-    padding: 12px 18px;
-    color: var(--bal-ink);
-    background: var(--bal-white);
-    border: 1px solid var(--bal-border);
-    border-radius: 8px;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition:
-        background 0.2s ease,
-        border-color 0.2s ease;
-}
-
-/* Neutral visibility option */
-
-.profile-visibility-button:not(.is-active):hover {
-    background: #f3f0ee;
-    border-color: #bfb7b4;
-}
-
-/* Selected visibility option */
-
-.profile-visibility-button.is-active,
-.profile-visibility-button.is-active:disabled {
-    color: #355a2b;
-    background: #e8f2df;
-    border: 1px solid #8eae73;
-    opacity: 1;
-    cursor: default;
-}
-
-.profile-visibility-button:focus-visible {
-    outline: 3px solid #8eae73;
-    outline-offset: 3px;
-}
-
-.profile-visibility-note {
-    margin: 18px 0 0;
-    color: var(--bal-muted);
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-@media (max-width: 600px) {
-    .profile-visibility-panel {
-        padding: 20px;
-    }
-
-    .profile-visibility-options {
-        flex-direction: column;
-    }
-
-    .profile-visibility-options form,
-    .profile-visibility-button {
-        width: 100%;
     }
 }
 

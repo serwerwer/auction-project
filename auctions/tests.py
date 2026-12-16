@@ -200,3 +200,94 @@ class ConcurrentBiddingTests(TransactionTestCase):
             highest_bid.amount,
             Decimal("110.00"),
         )
+
+
+def test_bid_using_pseudonym(self):
+    Pseudonym.objects.create(
+        name="Anonimowy Sokrates",
+        assigned_to=self.alice,
+        accepted_at=timezone.now(),
+    )
+
+    place_bid(
+        self.auction.pk,
+        self.alice,
+        Decimal("100.00"),
+        public_name="pseudonym",
+    )
+
+    self.alice.refresh_from_db()
+
+    self.assertTrue(self.alice.use_pseudonym)
+    self.assertEqual(Bid.objects.count(), 1)
+
+
+def test_bid_using_unassigned_pseudonym(self):
+    with self.assertRaises(ValidationError):
+        place_bid(
+            self.auction.pk,
+            self.alice,
+            Decimal("100.00"),
+            public_name="pseudonym",
+        )
+
+    self.alice.refresh_from_db()
+
+    self.assertFalse(self.alice.use_pseudonym)
+    self.assertEqual(Bid.objects.count(), 0)
+
+
+def test_bid_using_real_name(self):
+    Pseudonym.objects.create(
+        name="Anonimowy Sokrates",
+        assigned_to=self.alice,
+        accepted_at=timezone.now(),
+    )
+
+    self.alice.use_pseudonym = True
+    self.alice.save(update_fields=["use_pseudonym"])
+
+    place_bid(
+        self.auction.pk,
+        self.alice,
+        Decimal("100.00"),
+        public_name="real_name",
+    )
+
+    self.alice.refresh_from_db()
+
+    self.assertFalse(self.alice.use_pseudonym)
+    self.assertEqual(Bid.objects.count(), 1)
+
+
+def test_bid_using_invalid_public_name(self):
+    with self.assertRaises(ValidationError):
+        place_bid(
+            self.auction.pk,
+            self.alice,
+            Decimal("100.00"),
+            public_name="invalid_option",
+        )
+
+    self.assertEqual(Bid.objects.count(), 0)
+
+
+def test_failed_bid_does_not_change_visibility(self):
+    Pseudonym.objects.create(
+        name="Anonimowy Sokrates",
+        assigned_to=self.alice,
+        accepted_at=timezone.now(),
+    )
+
+    with self.assertRaises(ValidationError):
+        place_bid(
+            self.auction.pk,
+            self.alice,
+            Decimal("99.00"),
+            public_name="pseudonym",
+        )
+
+    self.alice.refresh_from_db()
+
+    self.assertFalse(self.alice.use_pseudonym)
+    self.assertEqual(Bid.objects.count(), 0)

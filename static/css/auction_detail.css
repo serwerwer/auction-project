@@ -860,3 +860,241 @@
 .bidding-section #bid-form > .bid-button {
     margin-top: 24px;
 }
+
+/* Public name selection in the bid dialog */
+
+#bid-dialog .bid-public-name-panel {
+    --bal-ink: var(--ink);
+    --bal-muted: var(--muted);
+    --bal-soft-text: var(--muted);
+    --bal-border: var(--border);
+    --bal-surface: var(--surface);
+    --bal-white: var(--surface);
+
+    margin: 20px 0;
+    padding: 18px;
+}
+
+#bid-dialog .profile-visibility-options {
+    margin-top: 16px;
+}
+
+#bid-dialog .profile-visibility-options label {
+    position: relative;
+    margin: 0;
+}
+
+/* Visually hide native radio buttons */
+
+#bid-dialog input[name="public_name"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+#bid-dialog .profile-visibility-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Highlight the selected option */
+
+#bid-dialog input[name="public_name"]:checked
+    + .profile-visibility-button {
+    color: var(--wine);
+    background: var(--surface);
+    border-color: var(--wine);
+}
+
+#bid-dialog input[name="public_name"]:focus-visible
+    + .profile-visibility-button {
+    outline: 2px solid var(--wine);
+    outline-offset: 3px;
+}
+
+/* Display only the selected public name */
+
+#bid-dialog .pseudonym-preview {
+    display: none;
+}
+
+#bid-dialog .bid-public-name-panel:has(input[value="pseudonym"]:checked)
+    .real-name-preview {
+    display: none;
+}
+
+#bid-dialog .bid-public-name-panel:has(input[value="pseudonym"]:checked)
+    .pseudonym-preview {
+    display: block;
+}
+
+/* Compact bid confirmation dialog */
+
+#bid-dialog {
+    max-width: 620px;
+    padding: 24px;
+}
+
+#bid-dialog h2 {
+    margin: 0 0 16px;
+    font-size: 28px;
+}
+
+/* Public name panel */
+
+#bid-dialog .bid-public-name-panel {
+    margin: 0 0 12px;
+    padding: 16px;
+}
+
+#bid-dialog .profile-data-label {
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+#bid-dialog .profile-visible-name {
+    font-size: 20px;
+    margin-top: 0;
+}
+
+#bid-dialog .profile-visibility-options {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    gap: 8px;
+}
+
+#bid-dialog .profile-visibility-options label {
+    flex: 1 1 125px;
+}
+
+#bid-dialog .profile-visibility-button {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+}
+
+#bid-dialog .profile-visibility-note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Payment confirmation panel */
+
+.bid-payment-panel {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+#bid-dialog .bid-dialog-amount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0;
+    background: transparent;
+}
+
+.bid-dialog-amount-label {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#confirmed-amount {
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+#bid-dialog .bid-dialog-consent {
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+/* Dialog actions */
+
+#bid-dialog .bid-dialog-actions {
+    margin-top: 16px;
+    padding-top: 0;
+    border-top: none;
+}
+
+#bid-dialog .bid-dialog-actions button {
+    min-height: 44px;
+    padding: 12px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 480px) {
+    #bid-dialog {
+        padding: 16px;
+    }
+
+    #bid-dialog h2 {
+        font-size: 24px;
+    }
+
+    #confirmed-amount {
+        font-size: 24px;
+    }
+
+    #bid-dialog .bid-dialog-actions {
+        grid-template-columns: 1fr 1.4fr;
+    }
+}
+
+/* Equal heights of the confirmation panels */
+
+#bid-dialog .bid-dialog-panels {
+    display: grid;
+    gap: 12px;
+}
+
+#bid-dialog .bid-public-name-panel {
+    margin: 0;
+}
+
+#bid-dialog .bid-payment-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Highlight the bid amount */
+
+#bid-dialog .bid-dialog-amount {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 16px;
+    background: #f5edf1;
+    border-radius: 8px;
+}
+
+#bid-dialog .bid-dialog-amount-label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+#bid-dialog #confirmed-amount {
+    color: var(--wine);
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.2;
+}
