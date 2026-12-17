@@ -240,7 +240,11 @@
                             <div class="profile-visibility-panel bid-public-name-panel">
 
                                 <span class="profile-data-label" id="bid-name-label">
-                                    Jak chcesz wyświetlać się w historii licytacji?
+                                    {% if user.auction_pseudonym.accepted_at %}
+                                        Jak chcesz wyświetlać się w historii licytacji?
+                                    {% else %}
+                                        Widoczność w historii licytacji
+                                    {% endif %}
                                 </span>
 
                                 <strong class="profile-visible-name real-name-preview">
@@ -257,6 +261,9 @@
                                     class="profile-visibility-options"
                                     role="radiogroup"
                                     aria-labelledby="bid-name-label"
+                                    {% if not user.auction_pseudonym.accepted_at %}
+                                        style="display: none;"
+                                    {% endif %}
                                 >
 
                                     <label>
@@ -294,14 +301,19 @@
                                 </div>
 
                                 <p class="profile-visibility-note">
-                                    Zmiana widoczności dotyczy również Twoich wcześniejszych
-                                    ofert we wszystkich aukcjach. Możesz w każdej chwili
-                                    zmienić sposób wyświetlania swojej nazwy w zakładce
-                                    „Moje konto”.
+                                    {% if user.auction_pseudonym.accepted_at %}
+                                        Zmiana widoczności dotyczy również Twoich wcześniejszych
+                                        ofert we wszystkich aukcjach. Możesz w każdej chwili
+                                        zmienić sposób wyświetlania swojej nazwy w zakładce
+                                        „Moje konto”.
+                                    {% else %}
+                                        Jeśli wolisz licytować pod pseudonimem, możesz go
+                                        wylosować w zakładce „Moje konto”.
+                                    {% endif %}
                                 </p>
 
                             </div>
-                            
+
                         </div>
                         <!-- Dialog actions -->
 

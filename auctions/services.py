@@ -33,6 +33,11 @@ def place_bid(auction_id, user, amount, public_name=None):
     # validate all model fields - prevents accepting invalid prices e.g. strings, NaN, infinity
     new_bid.full_clean()
 
+    # reject the bids above the maximum 
+    maximum_price = auction.maximum_price
+    if new_bid.amount > maximum_price:
+        raise ValidationError(f"Bid must be less or equal than the {maximum_price}")
+
     highest_bid = Bid.objects.filter(auction=auction).order_by("-amount").first()
 
     # Calculate the minimum acceptable bid
@@ -41,16 +46,16 @@ def place_bid(auction_id, user, amount, public_name=None):
     else:
         minimum_acceptable_bid = highest_bid.amount + auction.minimum_increment
 
-    # Reject bids below the minimum
-    if new_bid.amount < minimum_acceptable_bid:
+    # Reject bids below the minimum increment 
+    # Except for the bid = max price
+    if new_bid.amount < minimum_acceptable_bid and new_bid.amount != maximum_price:
         raise ValidationError(f"Bid must be at least {minimum_acceptable_bid} PLN.")
 
     # save new bid to the database
     new_bid.save()
 
-    # update the pseudonim if needed
+    # update the pseudonym if needed
     if public_name is not None:
-
         if public_name not in ("real_name", "pseudonym"):
             raise ValidationError("Nieprawidłowy wybór widoczności.")
 
@@ -68,5 +73,10 @@ def place_bid(auction_id, user, amount, public_name=None):
             user.use_pseudonym = False
 
         user.save(update_fields=["use_pseudonym"])
+
+    # automatically close the auction when the new bid is a maximum price 
+    if new_bid.amount == maximum_price:
+        auction.closed = True
+        auction.save(update_fields=["closed"])    
 
     return new_bid
