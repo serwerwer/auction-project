@@ -205,6 +205,36 @@
                             Potwierdzenie oferty
                         </h2>
                         <div class="bid-dialog-panels">
+
+                            <!-- Bid amount and payment confirmation -->
+
+                            <div class="bid-payment-panel">
+
+                                <div class="bid-dialog-amount">
+                                    <span class="bid-dialog-amount-label">
+                                        Kwota oferty
+                                    </span>
+
+                                    <strong id="confirmed-amount"></strong>
+                                </div>
+
+                                <label class="bid-dialog-consent">
+                                    <input
+                                        type="checkbox"
+                                        id="accept-payment"
+                                        name="accept_payment"
+                                        form="bid-form"
+                                    >
+                                    <span>
+                                        Przyjmuję do wiadomości, że złożona oferta nie może
+                                        zostać wycofana, a w przypadku wygrania licytacji
+                                        zobowiązuję się do przekazania darowizny
+                                        w wysokości złożonej oferty.
+                                    </span>
+                                </label>
+
+                            </div>
+
                             <!-- Public name selection -->
 
                             <div class="profile-visibility-panel bid-public-name-panel">
@@ -271,35 +301,7 @@
                                 </p>
 
                             </div>
-
-                            <!-- Bid amount and payment confirmation -->
-
-                            <div class="bid-payment-panel">
-
-                                <div class="bid-dialog-amount">
-                                    <span class="bid-dialog-amount-label">
-                                        Kwota oferty
-                                    </span>
-
-                                    <strong id="confirmed-amount"></strong>
-                                </div>
-
-                                <label class="bid-dialog-consent">
-                                    <input
-                                        type="checkbox"
-                                        id="accept-payment"
-                                        name="accept_payment"
-                                        form="bid-form"
-                                    >
-                                    <span>
-                                        Przyjmuję do wiadomości, że złożona oferta nie może
-                                        zostać wycofana, a w przypadku wygrania licytacji
-                                        zobowiązuję się do przekazania darowizny
-                                        w wysokości złożonej oferty.
-                                    </span>
-                                </label>
-
-                            </div>
+                            
                         </div>
                         <!-- Dialog actions -->
 
