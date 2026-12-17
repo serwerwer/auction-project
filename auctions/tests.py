@@ -43,52 +43,52 @@ class PlaceBidTests(TestCase):
 
         self.auction = Auction.objects.create(
             title="Test Painting",
-            starting_price=Decimal("100"),
-            minimum_increment=Decimal("10"),
+            starting_price=Decimal(100),
+            minimum_increment=Decimal(10),
             ends_at=timezone.now() + timedelta(days=1),
             closed=False,
-            maximum_price = Decimal("1000"),
+            maximum_price=Decimal(1000),
         )
 
     def test_first_bid_at_starting_price(self):
         bid = place_bid(
             self.auction.pk,
             self.alice,
-            Decimal("100"),
+            Decimal(100),
         )
 
-        self.assertEqual(bid.amount, Decimal("100"))
+        self.assertEqual(bid.amount, Decimal(100))
         self.assertEqual(Bid.objects.count(), 1)
 
     def test_first_bid_below_starting_price(self):
         with self.assertRaises(ValidationError):
-            place_bid(self.auction.pk, self.alice, Decimal("99"))
+            place_bid(self.auction.pk, self.alice, Decimal(99))
 
         self.assertEqual(Bid.objects.count(), 0)
 
     def test_valid_minimum_increment(self):
-        place_bid(self.auction.pk, self.alice, Decimal("100"))
+        place_bid(self.auction.pk, self.alice, Decimal(100))
 
         bid = place_bid(
             self.auction.pk,
             self.bob,
-            Decimal("110"),
+            Decimal(110),
         )
 
-        self.assertEqual(bid.amount, Decimal("110"))
+        self.assertEqual(bid.amount, Decimal(110))
         self.assertEqual(Bid.objects.count(), 2)
 
     def test_bid_below_minimum_increment(self):
-        place_bid(self.auction.pk, self.alice, Decimal("100"))
+        place_bid(self.auction.pk, self.alice, Decimal(100))
 
         with self.assertRaises(ValidationError):
-            place_bid(self.auction.pk, self.bob, Decimal("105"))
+            place_bid(self.auction.pk, self.bob, Decimal(105))
 
         self.assertEqual(Bid.objects.count(), 1)
 
     def test_user_can_outbid_themselves(self):
-        place_bid(self.auction.pk, self.alice, Decimal("100"))
-        place_bid(self.auction.pk, self.alice, Decimal("110"))
+        place_bid(self.auction.pk, self.alice, Decimal(100))
+        place_bid(self.auction.pk, self.alice, Decimal(110))
 
         self.assertEqual(Bid.objects.count(), 2)
 
@@ -100,20 +100,20 @@ class PlaceBidTests(TestCase):
 
     def test_unauthenticated_user(self):
         with self.assertRaises(ValidationError):
-            place_bid(self.auction.pk, AnonymousUser(), Decimal("100"))
+            place_bid(self.auction.pk, AnonymousUser(), Decimal(100))
 
         self.assertEqual(Bid.objects.count(), 0)
 
     def test_missing_user(self):
         with self.assertRaises(ValidationError):
-            place_bid(self.auction.pk, None, Decimal("100"))
+            place_bid(self.auction.pk, None, Decimal(100))
 
     def test_closed_auction(self):
         self.auction.closed = True
         self.auction.save()
 
         with self.assertRaises(ValidationError):
-            place_bid(self.auction.pk, self.alice, Decimal("100"))
+            place_bid(self.auction.pk, self.alice, Decimal(100))
 
         self.assertEqual(Bid.objects.count(), 0)
 
@@ -122,13 +122,13 @@ class PlaceBidTests(TestCase):
         self.auction.save()
 
         with self.assertRaises(ValidationError):
-            place_bid(self.auction.pk, self.alice, Decimal("100"))
+            place_bid(self.auction.pk, self.alice, Decimal(100))
 
         self.assertEqual(Bid.objects.count(), 0)
 
     def test_nonexistent_auction(self):
         with self.assertRaises(Auction.DoesNotExist):
-            place_bid(999999, self.alice, Decimal("100"))
+            place_bid(999999, self.alice, Decimal(100))
 
 
 class ConcurrentBiddingTests(TransactionTestCase):
@@ -138,16 +138,16 @@ class ConcurrentBiddingTests(TransactionTestCase):
 
         self.auction = Auction.objects.create(
             title="Concurrent Auction",
-            starting_price=Decimal("100"),
-            minimum_increment=Decimal("10"),
+            starting_price=Decimal(100),
+            minimum_increment=Decimal(10),
             ends_at=timezone.now() + timedelta(days=1),
             closed=False,
-            maximum_price= Decimal("1000")
+            maximum_price=Decimal(1000),
         )
 
     def test_concurrent_bids_same_amount(self):
         # Create an initial bid
-        place_bid(self.auction.pk, self.alice, Decimal("100"))
+        place_bid(self.auction.pk, self.alice, Decimal(100))
 
         # Synchronize the start of both threads
         barrier = Barrier(2)
@@ -165,7 +165,7 @@ class ConcurrentBiddingTests(TransactionTestCase):
                     place_bid(
                         self.auction.pk,
                         user,
-                        Decimal("110"),
+                        Decimal(110),
                     )
                     return "accepted"
 
@@ -199,7 +199,7 @@ class ConcurrentBiddingTests(TransactionTestCase):
 
         self.assertEqual(
             highest_bid.amount,
-            Decimal("110"),
+            Decimal(110),
         )
 
 
@@ -213,7 +213,7 @@ def test_bid_using_pseudonym(self):
     place_bid(
         self.auction.pk,
         self.alice,
-        Decimal("100"),
+        Decimal(100),
         public_name="pseudonym",
     )
 
@@ -228,7 +228,7 @@ def test_bid_using_unassigned_pseudonym(self):
         place_bid(
             self.auction.pk,
             self.alice,
-            Decimal("100"),
+            Decimal(100),
             public_name="pseudonym",
         )
 
@@ -251,7 +251,7 @@ def test_bid_using_real_name(self):
     place_bid(
         self.auction.pk,
         self.alice,
-        Decimal("100"),
+        Decimal(100),
         public_name="real_name",
     )
 
@@ -266,7 +266,7 @@ def test_bid_using_invalid_public_name(self):
         place_bid(
             self.auction.pk,
             self.alice,
-            Decimal("100"),
+            Decimal(100),
             public_name="invalid_option",
         )
 
@@ -284,7 +284,7 @@ def test_failed_bid_does_not_change_visibility(self):
         place_bid(
             self.auction.pk,
             self.alice,
-            Decimal("99"),
+            Decimal(99),
             public_name="pseudonym",
         )
 
