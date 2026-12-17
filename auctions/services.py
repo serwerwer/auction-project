@@ -2,8 +2,9 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
 
-from .models import Auction, Bid
 from accounts.models import Pseudonym
+
+from .models import Auction, Bid
 
 
 @transaction.atomic

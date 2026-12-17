@@ -3,7 +3,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
-from django.db.models import Q, F
+from django.db.models import F, Q
 
 
 class Auction(models.Model):
@@ -13,7 +13,7 @@ class Auction(models.Model):
         decimal_places=0,
         validators=[
             MinValueValidator(
-                Decimal("1"), message="Auction price must be at least 1 PLN"
+                Decimal(1), message="Auction price must be at least 1 PLN"
             )
         ],
     )
@@ -24,7 +24,7 @@ class Auction(models.Model):
         decimal_places=0,
         validators=[
             MinValueValidator(
-                Decimal("1"), message="Minimum increment must be at least 1 PLN"
+                Decimal(1), message="Minimum increment must be at least 1 PLN"
             )
         ],
     )
@@ -34,7 +34,7 @@ class Auction(models.Model):
     )
 
     class Meta:
-        constraints = [
+        constraints = [  # noqa: RUF012
             models.CheckConstraint(
                 condition=Q(maximum_price__gte=F("starting_price")),
                 name="constrain_max_value",

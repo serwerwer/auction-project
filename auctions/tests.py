@@ -13,6 +13,8 @@ from django.db import close_old_connections, connections
 from django.test import SimpleTestCase, TestCase, TransactionTestCase
 from django.utils import timezone
 
+from accounts.models import Pseudonym
+
 from .models import Auction, Bid
 from .services import place_bid
 
