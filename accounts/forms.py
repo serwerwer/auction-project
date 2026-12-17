@@ -99,7 +99,6 @@ User = get_user_model()
 # Allow users to edit their first and last name
 # Email and pseudonym are managed separately
 class ProfileForm(forms.ModelForm):
-
     # Apply the same rules as during registratioon
     first_name = forms.CharField(
         label="Imię",

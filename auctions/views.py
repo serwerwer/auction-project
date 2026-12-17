@@ -37,6 +37,7 @@ def auction_detail_and_bid(request, auction_id):
                     auction_id=auction_id,
                     user=request.user,
                     amount=form.cleaned_data["amount"],
+                    public_name=form.cleaned_data["public_name"],
                 )
 
             except ValidationError as error:
@@ -60,15 +61,17 @@ def auction_detail_and_bid(request, auction_id):
         highest_bid.amount if highest_bid is not None else auction.starting_price
     )
     minimum_increment = auction.minimum_increment
+    maximum_price = auction.maximum_price
 
     if highest_bid is None:
         minimum_bid = auction.starting_price
     else:
-        minimum_bid = highest_bid.amount + minimum_increment
+        minimum_bid = min(highest_bid.amount + minimum_increment, maximum_price)
 
     # Set the minimum acceptable bid for frontend validation
-    # The effect: this will prevent the pop-up to show when the submitted value is to small
+    # The effect: this will prevent the pop-up to show when the submitted value is to small or to big
     form.fields["amount"].widget.attrs["min"] = minimum_bid
+    form.fields["amount"].widget.attrs["max"] = maximum_price
     form.fields["amount"].widget.attrs["placeholder"] = "Wpisz kwotę"
     form.fields["amount"].widget.attrs["aria-label"] = "Kwota oferty"
 
@@ -84,5 +87,6 @@ def auction_detail_and_bid(request, auction_id):
             "minimum_increment": minimum_increment,
             "bidding_blocked": bidding_blocked,
             "minimum_bid": minimum_bid,
+            "maximum_price": maximum_price,
         },
     )

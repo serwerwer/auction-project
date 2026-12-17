@@ -8,7 +8,6 @@ from .models import AccountDeletionRequest, Pseudonym, User
 # Reuse Django's built-in user management interface
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
-
     # Define the fields displayed when editing an existing user
     fieldsets = (
         (None, {"fields": ("email", "password")}),

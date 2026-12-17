@@ -57,7 +57,6 @@ def draw_signup_pseudonym(request):
 
 # Extend the allauth signup view to handle pseudonym acceptance
 class AuctionSignupView(SignupView):
-
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         form = context["form"]
@@ -84,9 +83,7 @@ class AuctionSignupView(SignupView):
 
         # Keep user creation and pseudonym acceptance in one transaction
         with transaction.atomic():
-
             if form.cleaned_data.get("pseudonym_choice") == "now":
-
                 candidate_id = form.cleaned_data.get("pseudonym_candidate")
                 session_id = self.request.session.get("signup_pseudonym_candidate")
 
@@ -276,7 +273,6 @@ def change_public_name(request):
 def account_profile(request):
     if request.method == "POST":
         with transaction.atomic():
-
             # Lock the user to prevent simultaneous name changes
             locked_user = User.objects.select_for_update().get(
                 pk=request.user.pk,
@@ -285,7 +281,6 @@ def account_profile(request):
             form = ProfileForm(request.POST, instance=locked_user)
 
             if form.is_valid():
-
                 # Check whether the personal names have actually changed
                 if not form.has_changed():
                     messages.info(request, "Nie wprowadzono żadnych zmian.")
