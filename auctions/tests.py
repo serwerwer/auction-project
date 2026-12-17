@@ -18,7 +18,6 @@ from .services import place_bid
 
 
 class ProjectSetupTests(SimpleTestCase):
-
     # This is our first very basic test to verify that CI setup is correct
     # It checks wheter the auctions app is registered in the project settings
     # We will be adding more complex tests here as we develop the app
@@ -36,7 +35,6 @@ def create_test_user(name):
 
 
 class PlaceBidTests(TestCase):
-
     def setUp(self):
         self.alice = create_test_user("alice")
         self.bob = create_test_user("bob")
@@ -131,7 +129,6 @@ class PlaceBidTests(TestCase):
 
 
 class ConcurrentBiddingTests(TransactionTestCase):
-
     def setUp(self):
         self.alice = create_test_user("concurrent_alice")
         self.bob = create_test_user("concurrent_bob")

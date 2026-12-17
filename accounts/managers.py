@@ -4,7 +4,6 @@ from django.contrib.auth.base_user import BaseUserManager
 # Define how regular users and superusers are created
 # Replace the default manager that expects a username
 class UserManager(BaseUserManager):
-
     # Create a regular user identified by their email
     def create_user(self, email, password=None, **extra_fields):
 

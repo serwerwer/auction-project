@@ -10,7 +10,6 @@ from .managers import UserManager
 # Represent both auction participants and administrators
 # Reuse Django's built-in password and permission system
 class User(AbstractUser):
-
     # Remove the default username field as users will authenticate using email, phone or Google
     # username is yet another variable to remember, and our app is supposed to be as easy to use for any user as possible
     username = None
@@ -111,7 +110,6 @@ class Pseudonym(models.Model):
 # Class handling the deletion requests for accounts
 # with bid history
 class AccountDeletionRequest(models.Model):
-
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,

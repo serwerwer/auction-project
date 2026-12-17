@@ -29,14 +29,17 @@ class Auction(models.Model):
         ],
     )
     maximum_price = models.DecimalField(
-        max_digits=5, 
-        decimal_places=0, 
+        max_digits=5,
+        decimal_places=0,
     )
+
     class Meta:
-        constraints = [models.CheckConstraint(
-            condition=Q(maximum_price__gte=F("starting_price")),
-            name = "constrain_max_value"
-        )]
+        constraints = [
+            models.CheckConstraint(
+                condition=Q(maximum_price__gte=F("starting_price")),
+                name="constrain_max_value",
+            )
+        ]
 
     # retrive main photo
     @property

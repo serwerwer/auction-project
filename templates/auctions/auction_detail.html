@@ -127,7 +127,7 @@
                     </p>
 
                     <p class="current-price">
-                        {{ current_price|floatformat:2 }} zł
+                        {{ current_price|floatformat:"0g" }} zł
                     </p>
 
                 </div>
@@ -139,24 +139,27 @@
 
                     {% if bidding_blocked %}
 
-                        <div class="closed-message">
-                            Licytacja została zakończona.
-                            Nie można już składać ofert.
-                        </div>
+                        {% if user.is_authenticated and bids and bids.0.user_id == user.id %}
+
+                            <div class="closed-message closed-message-winning">
+                                <strong>Gratulacje! Twoja oferta jest ofertą zwycięską.</strong>
+                            </div>
+
+                        {% else %}
+
+                            <div class="closed-message">
+                                Licytacja została zakończona.
+                                Nie można już składać ofert.
+                            </div>
+
+                        {% endif %}
 
                     {% elif not user.is_authenticated %}
 
                         <h2>Złóż ofertę</h2>
 
 
-                        <p class="minimum-bid">
-                            Minimalna kwota kolejnej oferty: <strong>{{ minimum_bid|floatformat:2 }} zł</strong>
-                        </p>
-
-                        <p class="login-message">
-                            Aby wziąć udział w licytacji,
-                            zaloguj się na swoje konto.
-                        </p>
+                        {% include "includes/bid_limit_hints.html" %}
 
                         <a
                             href="{% url 'account_login' %}?next={{ request.path|urlencode }}"
@@ -180,10 +183,7 @@
 
                                 {{ form.amount }}
 
-                                <small class="minimum-bid-hint">
-                                    Minimalna kwota kolejnej oferty:
-                                    <strong>{{ minimum_bid|floatformat:2 }} zł</strong>
-                                </small>
+                                {% include "includes/bid_limit_hints.html" %}
 
                                 {{ form.amount.errors }}
 
@@ -217,7 +217,36 @@
 
                                     <strong id="confirmed-amount"></strong>
                                 </div>
+                                <div id="bid-win-notice" class="bid-win-notice" hidden>
+                                    <svg
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        width="26"
+                                        height="26"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                                        <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                                        <path d="M4 22h16"/>
+                                        <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                                        <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                                        <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                                    </svg>
 
+                                    <div>
+                                        <strong>Natychmiastowa wygrana</strong>
+                                        <p>
+                                            Potwierdzenie tej oferty zakończy licytację
+                                            i zagwarantuje Ci wygraną.
+                                        </p>
+                                    </div>
+
+                                </div>
                                 <label class="bid-dialog-consent">
                                     <input
                                         type="checkbox"
@@ -354,17 +383,56 @@
 
             {% for bid in bids %}
 
-                <div class="bid-row">
+                <div class="bid-row{% if bidding_blocked and forloop.first %} winning-bid-row{% endif %}">
 
-                    <span>
-                        {{ bid.user.public_bidder_name }}
+                    <span class="bid-bidder">
+
+                        {% if bidding_blocked and forloop.first %}
+
+                            <svg
+                                class="winning-bid-icon"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="22"
+                                height="22"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                role="img"
+                                aria-label="Zwycięska oferta"
+                            >
+                                <title>Zwycięska oferta</title>
+                                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+                                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+                                <path d="M4 22h16"/>
+                                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+                                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+                                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                            </svg>
+
+                        {% endif %}
+
+                        <span class="bid-bidder-content">
+
+                            {{ bid.user.public_bidder_name }}
+
+                            {% if user.is_authenticated and bid.user_id == user.id %}
+                                <span class="own-bid-label">
+                                    Twoja oferta
+                                </span>
+                            {% endif %}
+
+                        </span>
+
                     </span>
 
                     <strong>
-                        {{ bid.amount|floatformat:2 }} zł
+                        {{ bid.amount|floatformat:"0g" }} zł
                     </strong>
 
-                </div>
+                </div>    
 
             {% empty %}
 
@@ -529,6 +597,7 @@
 
             const amountInput = document.getElementById("id_amount");
             const confirmedAmount = document.getElementById("confirmed-amount");
+            const winNotice = document.getElementById("bid-win-notice");
             const paymentCheckbox = document.getElementById("accept-payment");
             const cancelButton = document.getElementById("cancel-bid");
             const confirmButton = document.getElementById("confirm-bid");
@@ -537,10 +606,18 @@
             form.addEventListener("submit", (event) => {
                 event.preventDefault();
 
+                const amount = Number(amountInput.value);
+                const maximumPrice = Number(amountInput.max);
+
+                winNotice.hidden = amount !== maximumPrice;
+
                 confirmedAmount.textContent = new Intl.NumberFormat("pl-PL", {
                     style: "currency",
-                    currency: "PLN"
-                }).format(Number(amountInput.value));
+                    currency: "PLN",
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0,
+                    useGrouping: "always",
+                }).format(amount);
 
                 paymentCheckbox.checked = false;
                 confirmButton.disabled = true;
@@ -573,4 +650,15 @@
         });
     </script>
 
+    <script>
+        document.addEventListener("click", (event) => {
+            document.querySelectorAll(".maximum-bid-help[open]").forEach(
+                (details) => {
+                    if (!details.contains(event.target)) {
+                        details.open = false;
+                    }
+                }
+            );
+        });
+    </script>
 {% endblock %}

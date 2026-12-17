@@ -33,7 +33,7 @@ def place_bid(auction_id, user, amount, public_name=None):
     # validate all model fields - prevents accepting invalid prices e.g. strings, NaN, infinity
     new_bid.full_clean()
 
-    # reject the bids above the maximum 
+    # reject the bids above the maximum
     maximum_price = auction.maximum_price
     if new_bid.amount > maximum_price:
         raise ValidationError(f"Bid must be less or equal than the {maximum_price}")
@@ -46,7 +46,7 @@ def place_bid(auction_id, user, amount, public_name=None):
     else:
         minimum_acceptable_bid = highest_bid.amount + auction.minimum_increment
 
-    # Reject bids below the minimum increment 
+    # Reject bids below the minimum increment
     # Except for the bid = max price
     if new_bid.amount < minimum_acceptable_bid and new_bid.amount != maximum_price:
         raise ValidationError(f"Bid must be at least {minimum_acceptable_bid} PLN.")
@@ -74,9 +74,9 @@ def place_bid(auction_id, user, amount, public_name=None):
 
         user.save(update_fields=["use_pseudonym"])
 
-    # automatically close the auction when the new bid is a maximum price 
+    # automatically close the auction when the new bid is a maximum price
     if new_bid.amount == maximum_price:
         auction.closed = True
-        auction.save(update_fields=["closed"])    
+        auction.save(update_fields=["closed"])
 
     return new_bid

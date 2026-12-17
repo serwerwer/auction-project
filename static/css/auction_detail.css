@@ -1098,3 +1098,168 @@
     font-weight: 700;
     line-height: 1.2;
 }
+
+/* Minimum and maximum bid information */
+
+.bid-limit-hints {
+    display: grid;
+    gap: 4px;
+    margin-top: 10px;
+}
+
+.bidding-section > .bid-limit-hints {
+    margin-bottom: 16px;
+}
+
+.bid-limit-hint {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.bid-limit-hint strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.maximum-bid-hint {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Maximum price explanation */
+
+.maximum-bid-help {
+    flex-shrink: 0;
+}
+
+.maximum-bid-help summary {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-block: -3px;
+    list-style: none;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.maximum-bid-help summary::-webkit-details-marker {
+    display: none;
+}
+
+.maximum-bid-help summary:hover {
+    color: var(--wine);
+}
+
+.maximum-bid-help-text {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 5;
+
+    width: min(340px, 100%);
+    padding: 14px;
+
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(34, 31, 32, 0.12);
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Immediate auction win notice */
+
+#bid-dialog .bid-win-notice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 12px;
+    padding: 12px 14px;
+
+    background: #fff3d9;
+    border: 1px solid #e1bb68;
+    border-left: 4px solid #b47e1e;
+    border-radius: 8px;
+
+    color: #67470d;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#bid-dialog .bid-win-notice[hidden] {
+    display: none;
+}
+
+#bid-dialog .bid-win-notice svg {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+}
+
+#bid-dialog .bid-win-notice strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 16px;
+}
+
+#bid-dialog .bid-win-notice p {
+    margin: 0;
+}
+
+/* Own bid indicator */
+
+.bid-bidder {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.own-bid-label {
+    padding: 2px 8px;
+    background: #f5f3f4;
+    color: var(--muted);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Winning bid */
+
+.bid-history .bid-row.winning-bid-row {
+    background: #fff8e9;
+    border: 1px solid #dfbb68;
+    border-radius: 8px;
+    padding: 16px 10px;
+    margin: 0 -10px 6px;
+}
+
+.winning-bid-icon {
+    color: #a37829;
+    flex-shrink: 0;
+}
+
+.bid-bidder {
+    flex-wrap: nowrap;
+}
+
+.bid-bidder-content {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+.auction-info .closed-message-winning {
+    background: #e6f5eb;
+    color: #24684a;
+}
